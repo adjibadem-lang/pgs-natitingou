@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V9 Annuler Vente</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V10 Recap Operations</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#EFF4FF;color:#0F172A}.layout{display:flex;min-height:100vh}.side{width:230px;background:#0F2A5A;color:#fff;padding:18px;position:sticky;top:0;height:100vh}.side h1{margin:0;font-size:26px}.side small{opacity:.8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px}.side button.active,.side button:hover{background:#1D4ED8}.main{flex:1;padding:16px}.top{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.banner{background:#DCFCE7;border:1px solid #86EFAC;padding:12px;border-radius:10px;margin-bottom:14px;font-weight:bold}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:#EFF4FF;border-radius:10px;padding:14px}.kpi b{font-size:22px}input,select{padding:11px;border:1px solid #CBD5E1;border-radius:8px;width:100%;margin:6px 0}button.primary{background:#1D4ED8;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.green{background:#16A34A;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E2E8F0;text-align:left}.badge{padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#FEE2E2}.green{background:#DCFCE7}.locked{background:#FEF3C7;border:1px solid #FDE68A;padding:14px;border-radius:10px}.hidden{display:none}@media(max-width:800px){.layout{flex-direction:column}.side{width:100%;height:auto;position:relative}.side button{display:inline-block;width:auto}}
 /* ===== ANIMATIONS PGS V3 ===== */
@@ -118,6 +118,18 @@ input,select{font-family:'Poppins', sans-serif !important}
 </div></div>
 <div class="card"><h3>➕ Ajouter une charge</h3><p>Ex : Transport, Loyer, Électricité, Salaire, Emballage, Autre</p><input id="chargeLabel" placeholder="Nom de la charge - ex: Transport Natitingou"><input id="chargeAmount" type="number" placeholder="Montant FCFA"><select id="chargeCat"><option>Transport</option><option>Loyer</option><option>Électricité</option><option>Salaire</option><option>Emballage</option><option>Autre</option></select><button class="primary" onclick="addCharge()">Ajouter la charge</button><p id="chargeMsg"></p><div id="chargesList" style="margin-top:12px"></div></div>
 <div class="card"><h3>📊 Situation du jour</h3><div id="situationJour"></div></div>
+
+<div class="card"><h3>📋 Liste des opérations - Modifier / Supprimer</h3>
+<p>Toutes tes opérations : ventes + charges. Tu peux modifier ou supprimer chaque ligne.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+<button class="primary" onclick="filterOps('tout')">Tout</button>
+<button class="primary" onclick="filterOps('vente')">Ventes</button>
+<button class="primary" onclick="filterOps('charge')">Charges</button>
+</div>
+<div id="opsList"></div>
+</div>
+<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
+
 </div>
 
 <div id="page-factures" class="hidden">
@@ -158,6 +170,18 @@ input,select{font-family:'Poppins', sans-serif !important}
 </div></div>
 <div class="card"><h3>➕ Ajouter une charge</h3><p>Ex : Transport, Loyer, Électricité, Salaire, Emballage, Autre</p><input id="chargeLabel" placeholder="Nom de la charge - ex: Transport Natitingou"><input id="chargeAmount" type="number" placeholder="Montant FCFA"><select id="chargeCat"><option>Transport</option><option>Loyer</option><option>Électricité</option><option>Salaire</option><option>Emballage</option><option>Autre</option></select><button class="primary" onclick="addCharge()">Ajouter la charge</button><p id="chargeMsg"></p><div id="chargesList" style="margin-top:12px"></div></div>
 <div class="card"><h3>📊 Situation du jour</h3><div id="situationJour"></div></div>
+
+<div class="card"><h3>📋 Liste des opérations - Modifier / Supprimer</h3>
+<p>Toutes tes opérations : ventes + charges. Tu peux modifier ou supprimer chaque ligne.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+<button class="primary" onclick="filterOps('tout')">Tout</button>
+<button class="primary" onclick="filterOps('vente')">Ventes</button>
+<button class="primary" onclick="filterOps('charge')">Charges</button>
+</div>
+<div id="opsList"></div>
+</div>
+<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
+
 </div>
 
 <div id="page-factures" class="hidden">
@@ -209,5 +233,43 @@ const _origAddSale = addSale;
 addSale = function(){ _origAddSale(); if(SALES.length>0){ LAST_SALE=SALES[SALES.length-1]; document.getElementById('saleMsg').innerHTML=document.getElementById('saleMsg').textContent+'<br><button class="primary" onclick="show(\'factures\');renderFactures()">🧾 Faire la facture de cette vente</button>'; } renderRecap(); renderFactures(); renderCorrections(); };
 const _origShow = show;
 show = function(id){ _origShow(id); if(id==='recap') renderRecap(); if(id==='factures') renderFactures(); if(id==='corrections') renderCorrections(); };
+
+let OPS_FILTER='tout'; let EDITING=null;
+function filterOps(f){ OPS_FILTER=f; renderOps(); }
+function renderOps(){
+  let items=[];
+  SALES.forEach((s,i)=>{ if(!s.annulee) items.push({type:'vente', idx:i, label:s.client+' - '+s.qty+' x '+s.nom, amount:s.total, date:'Vente', sale:s}); });
+  CHARGES.forEach((c,i)=>{ items.push({type:'charge', idx:i, label:c.cat+' - '+c.label, amount:c.amount, date:c.date, charge:c}); });
+  let filtered = OPS_FILTER==='tout'? items : items.filter(x=>x.type===OPS_FILTER);
+  const isManager=(ROLE==='Gérant'||ROLE==='PDG');
+  document.getElementById('opsList').innerHTML = filtered.length? filtered.map((it,pi)=>{
+    const editBtn = isManager? `<button class="primary" onclick="openEdit('${it.type}',${it.idx})" style="padding:8px 12px">✏️ Modifier</button>` : `<button onclick="alert('Seul Gérant / PDG peut modifier. Demande une correction.')" style="padding:8px 12px">✏️ Modifier</button>`;
+    const delBtn = isManager? `<button onclick="deleteOp('${it.type}',${it.idx})" style="background:#DC2626;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer">🗑️ Supprimer</button>` : `<button onclick="alert('Seul Gérant / PDG peut supprimer. Demande une correction.')" style="padding:8px 12px">🗑️ Supprimer</button>`;
+    return `<div style="padding:12px;border:1px solid #E2E8F0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div style="text-align:left"><b>${it.type==='vente'?'🛒 Vente':'🧾 Charge'}</b> - ${it.label}<br><small>${it.date} - <b>${fmt(it.amount)}</b></small></div><div style="display:flex;gap:8px">${editBtn}${delBtn}</div></div>`;
+  }).join('') : 'Aucune opération pour ce filtre.';
+}
+function deleteOp(type, idx){
+  if(!confirm('Supprimer cette opération ? Le stock sera restauré si c\'est une vente.')) return;
+  if(type==='vente'){ const s=SALES[idx]; if(s && !s.annulee){ s.annulee=true; s.motifAnnulation='Supprimée depuis Récapitulatif'; const p=PRODUCTS.find(x=>x.nom===s.nom); if(p) p.stock+=s.qty; if(s.pay==='Crédit'){ const c=CLIENTS.find(x=>x.nom===s.client); if(c) c.dette=Math.max(0,(c.dette||0)-s.total); } } }
+  else { CHARGES.splice(idx,1); }
+  render(); renderRecap(); renderFactures(); renderOps(); alert('✅ Opération supprimée');
+}
+function openEdit(type, idx){
+  EDITING={type, idx};
+  const m=document.getElementById('editModal'); m.style.display='flex';
+  if(type==='vente'){ const s=SALES[idx]; document.getElementById('editTitle').textContent='Modifier la vente PGS-'+(1000+idx); document.getElementById('editLabel').value=s.client; document.getElementById('editAmount').value=s.total; document.getElementById('editQty').value=s.qty; document.getElementById('editPay').value=s.pay; document.getElementById('editQty').style.display='block'; }
+  else { const c=CHARGES[idx]; document.getElementById('editTitle').textContent='Modifier la charge'; document.getElementById('editLabel').value=c.label; document.getElementById('editAmount').value=c.amount; document.getElementById('editQty').style.display='none'; }
+}
+function closeEdit(){ document.getElementById('editModal').style.display='none'; EDITING=null; }
+function saveEdit(){
+  if(!EDITING) return;
+  const label=document.getElementById('editLabel').value; const amount=parseInt(document.getElementById('editAmount').value||0);
+  if(EDITING.type==='vente'){ const s=SALES[EDITING.idx]; const oldQty=s.qty; const newQty=parseInt(document.getElementById('editQty').value||oldQty); const oldTotal=s.total; const p=PRODUCTS.find(x=>x.nom===s.nom); if(p){ p.stock += oldQty - newQty; } s.client=label||s.client; s.qty=newQty; s.total=amount||s.total; s.pay=document.getElementById('editPay').value; if(s.pay==='Crédit'){ const c=CLIENTS.find(x=>x.nom===s.client); if(c) c.dette=Math.max(0,(c.dette||0)-oldTotal+s.total); } }
+  else { const c=CHARGES[EDITING.idx]; c.label=label||c.label; c.amount=amount||c.amount; }
+  closeEdit(); render(); renderRecap(); renderFactures(); renderOps(); alert('✅ Opération modifiée');
+}
+// hook renderRecap to also render ops
+const _origRenderRecap = renderRecap;
+renderRecap = function(){ _origRenderRecap(); renderOps(); };
 load();
 </script></body></html>
