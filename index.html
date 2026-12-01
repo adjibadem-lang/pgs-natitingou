@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PGS Natitingou - Dashboard Pro</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PGS Natitingou - V5 Colorée & Classe</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#EFF4FF;color:#0F172A}.layout{display:flex;min-height:100vh}.side{width:230px;background:#0F2A5A;color:#fff;padding:18px;position:sticky;top:0;height:100vh}.side h1{margin:0;font-size:26px}.side small{opacity:.8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px}.side button.active,.side button:hover{background:#1D4ED8}.main{flex:1;padding:16px}.top{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.banner{background:#DCFCE7;border:1px solid #86EFAC;padding:12px;border-radius:10px;margin-bottom:14px;font-weight:bold}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:#EFF4FF;border-radius:10px;padding:14px}.kpi b{font-size:22px}input,select{padding:11px;border:1px solid #CBD5E1;border-radius:8px;width:100%;margin:6px 0}button.primary{background:#1D4ED8;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.green{background:#16A34A;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E2E8F0;text-align:left}.badge{padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#FEE2E2}.green{background:#DCFCE7}.locked{background:#FEF3C7;border:1px solid #FDE68A;padding:14px;border-radius:10px}.hidden{display:none}@media(max-width:800px){.layout{flex-direction:column}.side{width:100%;height:auto;position:relative}.side button{display:inline-block;width:auto}}
 /* ===== ANIMATIONS PGS V3 ===== */
@@ -29,10 +29,63 @@ input:focus,select:focus{outline:none;border-color:#1D4ED8;box-shadow:0 0 0 3px 
 .page{animation:popIn .35s ease both}
 .badge{transition:all .2s ease}
 .badge:hover{transform:scale(1.1)}
+
+/* ===== PGS V4 - DESIGN PREMIUM - Times New Roman Centré ===== */
+*{font-family:'Times New Roman', Times, serif !important}
+body{background:linear-gradient(180deg,#F8FAFC 0%,#EFF4FF 100%) !important}
+.side{background:linear-gradient(180deg,#0F2A5A 0%,#1E3A8A 50%,#1D4ED8 100%) !important;text-align:center !important;padding:24px 16px !important;box-shadow:4px 0 24px rgba(15,42,90,.25)}
+.side h1{font-size:42px !important;letter-spacing:6px !important;text-align:center !important;text-shadow:0 4px 12px rgba(0,0,0,.3)}
+.side small{font-size:15px !important;display:block;text-align:center !important;margin-top:4px}
+.side label{font-size:14px !important}
+.side button{text-align:center !important;font-size:16px !important;padding:13px 10px !important;margin:4px 0 !important;border-radius:12px !important}
+.side button.active{background:linear-gradient(90deg,#FFFFFF,#DBEAFE) !important;color:#0F2A5A !important;font-weight:bold !important}
+.top{justify-content:center !important;text-align:center !important;flex-direction:column !important;gap:6px !important;padding:20px !important}
+.top b{font-size:26px !important;letter-spacing:1px}
+.main{padding:22px !important;max-width:1100px;margin:0 auto}
+.banner{text-align:center !important;font-size:18px !important;padding:16px !important;border-radius:14px !important;letter-spacing:.3px}
+.card{text-align:center !important;border-radius:16px !important;padding:22px !important;box-shadow:0 8px 28px rgba(15,42,90,.10) !important;border:1px solid #E2E8F0}
+.card h3{font-size:24px !important;text-align:center !important;margin-bottom:14px}
+.card h4{font-size:20px !important;text-align:center !important}
+.kpi{text-align:center !important;border-radius:14px !important;padding:20px !important;background:linear-gradient(180deg,#EFF4FF,#FFFFFF) !important;border:1px solid #DBEAFE}
+.kpi b{font-size:28px !important;color:#0F2A5A}
+input,select{text-align:center !important;font-size:16px !important;padding:13px !important;border-radius:10px !important}
+button.primary,button.green{font-size:17px !important;padding:14px 22px !important;border-radius:12px !important;letter-spacing:.4px}
+table th{text-align:center !important;background:#0F2A5A;color:#fff;font-size:16px}
+table td{text-align:center !important;font-size:16px;padding:12px}
+#lastSales,#alerts,#clientsList{text-align:center !important;font-size:16px;line-height:1.8}
+#saleMsg,#cashMsg,#lossMsg,#adminMsg{text-align:center !important;font-size:17px}
+h2,h3,h4,p{ text-align:center }
+
+/* ===== PGS V5 - COLOREE & CLASSE ===== */
+:root{--gold:#C9A227;--gold2:#F59E0B;--emerald:#059669;--royal:#1D4ED8;--navy:#0F2A5A;--bordeaux:#7F1D1D;--violet:#6D28D9}
+body{background:linear-gradient(180deg,#FFF7ED 0%,#EFF6FF 30%,#ECFDF5 60%,#FEF3C7 100%) !important}
+.side{background:linear-gradient(180deg,#0F2A5A 0%,#1D4ED8 35%,#6D28D9 70%,#0F2A5A 100%) !important;border-right:4px solid var(--gold)}
+.side h1{color:#fff;text-shadow:0 0 18px rgba(201,162,39,.7)}
+.side small{color:#FDE68A !important}
+.side button:nth-child(odd){border-left:3px solid transparent}
+.side button:hover{border-left:3px solid var(--gold)}
+.top{background:linear-gradient(90deg,#0F2A5A,#1D4ED8,#059669,#C9A227,#0F2A5A) !important;background-size:300% 100%;animation:shimmer 6s linear infinite;color:#fff !important;border:2px solid #FDE68A}
+.top b{color:#fff !important}
+.top div{color:#FEF3C7 !important}
+.banner{background:linear-gradient(90deg,#FEF3C7,#FDE68A,#D1FAE5,#BFDBFE) !important;border:2px solid var(--gold) !important;color:#0F2A5A !important}
+.card{border-top:5px solid var(--gold) !important}
+.card:nth-child(2){border-top-color:#059669 !important}
+.card:nth-child(3){border-top-color:#6D28D9 !important}
+.kpi:nth-child(1){background:linear-gradient(180deg,#DBEAFE,#fff) !important;border:1px solid #93C5FD}
+.kpi:nth-child(2){background:linear-gradient(180deg,#D1FAE5,#fff) !important;border:1px solid #6EE7B7}
+.kpi:nth-child(3){background:linear-gradient(180deg,#FEF3C7,#fff) !important;border:1px solid #FCD34D}
+.kpi:nth-child(4){background:linear-gradient(180deg,#EDE9FE,#fff) !important;border:1px solid #C4B5FD}
+button.primary{background:linear-gradient(90deg,#1D4ED8,#6D28D9) !important;box-shadow:0 6px 18px rgba(109,40,217,.3)}
+button.green{background:linear-gradient(90deg,#059669,#C9A227) !important;box-shadow:0 6px 18px rgba(5,150,105,.3)}
+table th{background:linear-gradient(90deg,#0F2A5A,#1D4ED8) !important}
+.badge.red{background:#FEE2E2;color:#7F1D1D;border:1px solid #FCA5A5}
+.badge.green{background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7}
+input,select{border:1.5px solid #CBD5E1 !important}
+input:focus,select:focus{border-color:#C9A227 !important;box-shadow:0 0 0 3px rgba(201,162,39,.25) !important}
 </style></head>
 <body><div id="loader" style="position:fixed;inset:0;background:#0F2A5A;display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:14px;transition:opacity .5s"><div style="color:#fff;font-size:42px;font-weight:900;letter-spacing:2px">PGS</div><div style="color:#BFDBFE">Natitingou - Chargement...</div><div style="width:160px;height:6px;background:#1E3A8A;border-radius:20px;overflow:hidden"><div id="loadBar" style="height:100%;width:0%;background:#fff;border-radius:20px;transition:width .3s"></div></div></div><script>let w=0;let iv=setInterval(()=>{w+=25;document.getElementById('loadBar').style.width=w+'%';if(w>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('loader').style.opacity='0';setTimeout(()=>document.getElementById('loader').remove(),500)},300)}},180);</script>
 <div class="layout"><div class="side"><h1>PGS</h1><small>Natitingou - Quincaillerie</small><p style="margin-top:18px;opacity:.9">Connecté : <b id="roleLabel">PDG</b></p><label>Rôle</label><select id="role" style="color:#000"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><button onclick="setRole()" class="primary" style="margin-top:8px;width:100%;text-align:center">Changer de rôle</button><hr style="opacity:.3"><button onclick="show('dash')" id="b-dash" class="active">📊 Dashboard</button><button onclick="show('vente')" id="b-vente">🛒 Nouvelle Vente</button><button onclick="show('produits')" id="b-produits">📦 Produits & Stock</button><button onclick="show('clients')" id="b-clients">👥 Clients & Crédits</button><button onclick="show('caisse')" id="b-caisse">💰 Caisse du soir</button><button onclick="show('fournisseurs')" id="b-fournisseurs">🚚 Fournisseurs 🔒 PDG</button><button onclick="show('admin')" id="b-admin">⚙️ Administration 🔒 PDG</button></div>
-<div class="main"><div class="top"><b>PGS Natitingou - MODE RÉEL</b><span id="dateLabel"></span></div><div class="banner">✅ MODE RÉEL - PGS Natitingou - Toutes les ventes sont réelles</div>
+<div class="main"><div class="top"><b>PGS &nbsp;•&nbsp; Natitingou</b><div style="font-size:15px;color:#475569">Quincaillerie • Gestion Professionnelle • MODE RÉEL</div><div style="font-size:13px;color:#94A3B8">✦ Excellence • Confiance • Qualité • Élégance ✦</div><span id="dateLabel"></span></div><div class="banner">✅ MODE RÉEL - PGS Natitingou - Toutes les ventes sont réelles</div>
 
 <div id="page-dash"><div class="card"><h3>Les 3 chiffres du matin</h3><div class="grid"><div class="kpi">Ventes hier / Aujourd'hui<br><b id="ca">0 FCFA</b><br><small>Chiffre d'affaires</small></div><div class="kpi">Bénéfice du mois<br><b id="benef">0 FCFA</b><br><small>Sur ventes validées</small></div><div class="kpi">Stock faible<br><b id="low">-</b><br><small>Produits à réapprovisionner</small></div><div class="kpi">Valeur du stock<br><b id="valStock">-</b></div></div></div><div class="card"><h3>Dernières ventes</h3><div id="lastSales">Aucune vente pour l'instant. Fais ta première vraie vente.</div></div><div class="card"><h3>Alertes stock</h3><div id="alerts"></div></div></div>
 
