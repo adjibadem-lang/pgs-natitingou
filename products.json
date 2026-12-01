@@ -1,0 +1,368 @@
+[
+  {
+    "nom": "Contreplaqué",
+    "categorie": "Bois et Panneaux",
+    "prix_detail": 5400,
+    "stock": 77
+  },
+  {
+    "nom": "Carreau 20x30",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 3000,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 30x30 Tanzanie",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 2500,
+    "stock": 3
+  },
+  {
+    "nom": "Carreau 30x30 FC",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 2500,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 30x30 Schara",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 2500,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 30x30 CSA",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 2500,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 40x40 NW",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 4000,
+    "stock": 274
+  },
+  {
+    "nom": "Carreau 40x40 EW",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 4000,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 40x40 LC",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 4000,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 60x60 LG",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 5500,
+    "stock": 198
+  },
+  {
+    "nom": "Carreau 60x60 PT",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 5500,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 60x60 SB",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 5500,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 60x60 OA",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 5500,
+    "stock": 0
+  },
+  {
+    "nom": "Carreau 50x50 CSA",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 5300,
+    "stock": 144
+  },
+  {
+    "nom": "Carreau cassée",
+    "categorie": "Carreaux et Revêtements",
+    "prix_detail": 3500,
+    "stock": 0
+  },
+  {
+    "nom": "Pointe de 4",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 67
+  },
+  {
+    "nom": "Pointe de 5",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 120
+  },
+  {
+    "nom": "Pointe de 6",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 121
+  },
+  {
+    "nom": "Pointe de 7",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 171
+  },
+  {
+    "nom": "Pointe de 8",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 53
+  },
+  {
+    "nom": "Pointe de 10",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 38
+  },
+  {
+    "nom": "Pointe de 12",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 750,
+    "stock": 143
+  },
+  {
+    "nom": "Pointe galvanisée",
+    "categorie": "Pointes et Clous",
+    "prix_detail": 2500,
+    "stock": 159
+  },
+  {
+    "nom": "Fer de 6",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 1525,
+    "stock": 3047
+  },
+  {
+    "nom": "Fer de 8",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 2425,
+    "stock": 1215
+  },
+  {
+    "nom": "Fer de 10",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 3750,
+    "stock": 3703
+  },
+  {
+    "nom": "Fer de 12",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 5450,
+    "stock": 451
+  },
+  {
+    "nom": "Fer de 14",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 10100,
+    "stock": 219
+  },
+  {
+    "nom": "Fer de 16",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 12000,
+    "stock": 78
+  },
+  {
+    "nom": "Fer de 20",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 15000,
+    "stock": 9
+  },
+  {
+    "nom": "Tôle de 0,15 bleu",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 2200,
+    "stock": 171
+  },
+  {
+    "nom": "Tôle de 0,15 vert",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 2200,
+    "stock": 54
+  },
+  {
+    "nom": "Tôle de 0,17 lisse",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 2800,
+    "stock": 2
+  },
+  {
+    "nom": "Tôle de 0,17 granulé",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 2800,
+    "stock": 33
+  },
+  {
+    "nom": "Tôle de 0,25 granulé",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 2900,
+    "stock": 0
+  },
+  {
+    "nom": "Tôle Blanc de 10 Épais",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 13000,
+    "stock": 10
+  },
+  {
+    "nom": "Tôle de 12 PEP",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 19000,
+    "stock": 42
+  },
+  {
+    "nom": "Tôle de 15 PEP",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 24000,
+    "stock": 56
+  },
+  {
+    "nom": "Tôle de 0,14 bleu",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 1950,
+    "stock": 1
+  },
+  {
+    "nom": "Tôle de 0,14 vert",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 1950,
+    "stock": 455
+  },
+  {
+    "nom": "Tôle 0,20",
+    "categorie": "Fers et Métaux",
+    "prix_detail": 0,
+    "stock": 996
+  },
+  {
+    "nom": "Douille",
+    "categorie": "Électricité",
+    "prix_detail": 700,
+    "stock": 13
+  },
+  {
+    "nom": "Disjoncteur",
+    "categorie": "Électricité",
+    "prix_detail": 15000,
+    "stock": 6
+  },
+  {
+    "nom": "Interrupteur simple",
+    "categorie": "Électricité",
+    "prix_detail": 1500,
+    "stock": 9
+  },
+  {
+    "nom": "Prise",
+    "categorie": "Électricité",
+    "prix_detail": 1500,
+    "stock": 14
+  },
+  {
+    "nom": "Fil Sénégal 1,5",
+    "categorie": "Électricité",
+    "prix_detail": 12500,
+    "stock": 10
+  },
+  {
+    "nom": "Fil Sénégal 2,5",
+    "categorie": "Électricité",
+    "prix_detail": 20000,
+    "stock": 9
+  },
+  {
+    "nom": "Fil Sénégal 4",
+    "categorie": "Électricité",
+    "prix_detail": 34000,
+    "stock": 4
+  },
+  {
+    "nom": "WC Parma blanc",
+    "categorie": "Plomberie / Sanitaire",
+    "prix_detail": 40000,
+    "stock": 5
+  },
+  {
+    "nom": "WC VC GA",
+    "categorie": "Plomberie / Sanitaire",
+    "prix_detail": 28000,
+    "stock": 3
+  },
+  {
+    "nom": "Brouette",
+    "categorie": "Plomberie / Sanitaire",
+    "prix_detail": 20000,
+    "stock": 50
+  },
+  {
+    "nom": "Ciment blanc 50kg",
+    "categorie": "Peinture et Produits de Finition",
+    "prix_detail": 15000,
+    "stock": 6
+  },
+  {
+    "nom": "Ciment blanc 5kg",
+    "categorie": "Peinture et Produits de Finition",
+    "prix_detail": 2000,
+    "stock": 2
+  },
+  {
+    "nom": "Peinture à huile 30 kg",
+    "categorie": "Peinture et Produits de Finition",
+    "prix_detail": 50000,
+    "stock": 2
+  },
+  {
+    "nom": "Pot de Leyland 30 kg",
+    "categorie": "Peinture et Produits de Finition",
+    "prix_detail": 21000,
+    "stock": 0
+  },
+  {
+    "nom": "Pot de Leyland 15 kg",
+    "categorie": "Peinture et Produits de Finition",
+    "prix_detail": 11000,
+    "stock": 10
+  },
+  {
+    "nom": "Baguette de soudure",
+    "categorie": "Métallerie / Soudure",
+    "prix_detail": 2500,
+    "stock": 10
+  },
+  {
+    "nom": "Tuyau galvanisé de 15/21",
+    "categorie": "Métallerie / Soudure",
+    "prix_detail": 7500,
+    "stock": 20
+  },
+  {
+    "nom": "Tuyau galvanisé de 20/27",
+    "categorie": "Métallerie / Soudure",
+    "prix_detail": 10300,
+    "stock": 20
+  },
+  {
+    "nom": "Tuyau galvanisé de 33/42",
+    "categorie": "Métallerie / Soudure",
+    "prix_detail": 14500,
+    "stock": 20
+  },
+  {
+    "nom": "Tuyau galvanisé de 40/49",
+    "categorie": "Métallerie / Soudure",
+    "prix_detail": 19500,
+    "stock": 20
+  }
+]
