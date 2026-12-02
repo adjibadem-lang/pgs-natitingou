@@ -1,471 +1,213 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V20 Couleurs V16 + Bannières</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#EFF4FF;color:#0F172A}.layout{display:flex;min-height:100vh}.side{width:230px;background:#0F2A5A;color:#fff;padding:18px;position:sticky;top:0;height:100vh}.side h1{margin:0;font-size:26px}.side small{opacity:.8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px}.side button.active,.side button:hover{background:#1D4ED8}.main{flex:1;padding:16px}.top{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.banner{background:#DCFCE7;border:1px solid #86EFAC;padding:12px;border-radius:10px;margin-bottom:14px;font-weight:bold}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:#EFF4FF;border-radius:10px;padding:14px}.kpi b{font-size:22px}input,select{padding:11px;border:1px solid #CBD5E1;border-radius:8px;width:100%;margin:6px 0}button.primary{background:#1D4ED8;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.green{background:#16A34A;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E2E8F0;text-align:left}.badge{padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#FEE2E2}.green{background:#DCFCE7}.locked{background:#FEF3C7;border:1px solid #FDE68A;padding:14px;border-radius:10px}.hidden{display:none}@media(max-width:800px){.layout{flex-direction:column}.side{width:100%;height:auto;position:relative}.side button{display:inline-block;width:auto}}
-/* ===== ANIMATIONS PGS V3 ===== */
-@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes popIn{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(29,78,216,.35)}50%{box-shadow:0 0 0 10px rgba(29,78,216,0)}}
-@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
-@keyframes bounceIn{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
-.side{animation:slideInLeft .6s ease both}
-.side button{transition:all .25s ease;position:relative;overflow:hidden}
-.side button:hover{transform:translateX(6px);background:#1D4ED8;box-shadow:0 6px 18px rgba(29,78,216,.35)}
-.side button.active{background:linear-gradient(90deg,#1D4ED8,#3B82F6);box-shadow:0 6px 18px rgba(29,78,216,.4);animation:pulseGlow 2.5s infinite}
-.side button.active::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#fff;border-radius:4px}
-.card{animation:fadeUp .5s ease both}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
-.kpi{transition:all .3s ease;cursor:pointer}
-.kpi:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 24px rgba(15,42,90,.15)}
-button.primary,button.green{transition:all .2s ease}
-button.primary:hover,button.green:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(29,78,216,.35)}
-button.primary:active,button.green:active{transform:scale(.97)}
-table tr{transition:background .2s ease}
-table tbody tr:hover{background:#EFF4FF;transform:scale(1.005)}
-.banner{animation:bounceIn .6s ease both;background:linear-gradient(90deg,#DCFCE7,#BBF7D0,#DCFCE7);background-size:200% 100%;animation:bounceIn .6s ease both, shimmer 3s linear infinite}
-.top{animation:fadeUp .4s ease both}
-input,select{transition:all .2s ease}
-input:focus,select:focus{outline:none;border-color:#1D4ED8;box-shadow:0 0 0 3px rgba(29,78,216,.15);transform:scale(1.01)}
-.page{animation:popIn .35s ease both}
-.badge{transition:all .2s ease}
-.badge:hover{transform:scale(1.1)}
-
-/* ===== PGS V4 - DESIGN PREMIUM - Times New Roman Centré ===== */
-*{font-family:'Times New Roman', Times, serif !important}
-body{background:linear-gradient(180deg,#F8FAFC 0%,#EFF4FF 100%) !important}
-.side{background:linear-gradient(180deg,#0F2A5A 0%,#1E3A8A 50%,#1D4ED8 100%) !important;text-align:center !important;padding:24px 16px !important;box-shadow:4px 0 24px rgba(15,42,90,.25)}
-.side h1{font-size:42px !important;letter-spacing:6px !important;text-align:center !important;text-shadow:0 4px 12px rgba(0,0,0,.3)}
-.side small{font-size:15px !important;display:block;text-align:center !important;margin-top:4px}
-.side label{font-size:14px !important}
-.side button{text-align:center !important;font-size:16px !important;padding:13px 10px !important;margin:4px 0 !important;border-radius:12px !important}
-.side button.active{background:linear-gradient(90deg,#FFFFFF,#DBEAFE) !important;color:#0F2A5A !important;font-weight:bold !important}
-.top{justify-content:center !important;text-align:center !important;flex-direction:column !important;gap:6px !important;padding:20px !important}
-.top b{font-size:26px !important;letter-spacing:1px}
-.main{padding:22px !important;max-width:1100px;margin:0 auto}
-.banner{text-align:center !important;font-size:18px !important;padding:16px !important;border-radius:14px !important;letter-spacing:.3px}
-.card{text-align:center !important;border-radius:16px !important;padding:22px !important;box-shadow:0 8px 28px rgba(15,42,90,.10) !important;border:1px solid #E2E8F0}
-.card h3{font-size:24px !important;text-align:center !important;margin-bottom:14px}
-.card h4{font-size:20px !important;text-align:center !important}
-.kpi{text-align:center !important;border-radius:14px !important;padding:20px !important;background:linear-gradient(180deg,#EFF4FF,#FFFFFF) !important;border:1px solid #DBEAFE}
-.kpi b{font-size:28px !important;color:#0F2A5A}
-input,select{text-align:center !important;font-size:16px !important;padding:13px !important;border-radius:10px !important}
-button.primary,button.green{font-size:17px !important;padding:14px 22px !important;border-radius:12px !important;letter-spacing:.4px}
-table th{text-align:center !important;background:#0F2A5A;color:#fff;font-size:16px}
-table td{text-align:center !important;font-size:16px;padding:12px}
-#lastSales,#alerts,#clientsList{text-align:center !important;font-size:16px;line-height:1.8}
-#saleMsg,#cashMsg,#lossMsg,#adminMsg{text-align:center !important;font-size:17px}
-h2,h3,h4,p{ text-align:center }
-
-/* ===== PGS V5 - COLOREE & CLASSE ===== */
-:root{--gold:#C9A227;--gold2:#F59E0B;--emerald:#059669;--royal:#1D4ED8;--navy:#0F2A5A;--bordeaux:#7F1D1D;--violet:#6D28D9}
-body{background:linear-gradient(180deg,#FFF7ED 0%,#EFF6FF 30%,#ECFDF5 60%,#FEF3C7 100%) !important}
-.side{background:linear-gradient(180deg,#0F2A5A 0%,#1D4ED8 35%,#6D28D9 70%,#0F2A5A 100%) !important;border-right:4px solid var(--gold)}
-.side h1{color:#fff;text-shadow:0 0 18px rgba(201,162,39,.7)}
-.side small{color:#FDE68A !important}
-.side button:nth-child(odd){border-left:3px solid transparent}
-.side button:hover{border-left:3px solid var(--gold)}
-.top{background:linear-gradient(90deg,#0F2A5A,#1D4ED8,#059669,#C9A227,#0F2A5A) !important;background-size:300% 100%;animation:shimmer 6s linear infinite;color:#fff !important;border:2px solid #FDE68A}
-.top b{color:#fff !important}
-.top div{color:#FEF3C7 !important}
-.banner{background:linear-gradient(90deg,#FEF3C7,#FDE68A,#D1FAE5,#BFDBFE) !important;border:2px solid var(--gold) !important;color:#0F2A5A !important}
-.card{border-top:5px solid var(--gold) !important}
-.card:nth-child(2){border-top-color:#059669 !important}
-.card:nth-child(3){border-top-color:#6D28D9 !important}
-.kpi:nth-child(1){background:linear-gradient(180deg,#DBEAFE,#fff) !important;border:1px solid #93C5FD}
-.kpi:nth-child(2){background:linear-gradient(180deg,#D1FAE5,#fff) !important;border:1px solid #6EE7B7}
-.kpi:nth-child(3){background:linear-gradient(180deg,#FEF3C7,#fff) !important;border:1px solid #FCD34D}
-.kpi:nth-child(4){background:linear-gradient(180deg,#EDE9FE,#fff) !important;border:1px solid #C4B5FD}
-button.primary{background:linear-gradient(90deg,#1D4ED8,#6D28D9) !important;box-shadow:0 6px 18px rgba(109,40,217,.3)}
-button.green{background:linear-gradient(90deg,#059669,#C9A227) !important;box-shadow:0 6px 18px rgba(5,150,105,.3)}
-table th{background:linear-gradient(90deg,#0F2A5A,#1D4ED8) !important}
-.badge.red{background:#FEE2E2;color:#7F1D1D;border:1px solid #FCA5A5}
-.badge.green{background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7}
-input,select{border:1.5px solid #CBD5E1 !important}
-input:focus,select:focus{border-color:#C9A227 !important;box-shadow:0 0 0 3px rgba(201,162,39,.25) !important}
-
-/* ===== PGS V6 - LUXE & IMPRESSIONNANT ===== */
-.side h1{font-size:54px !important;letter-spacing:10px !important;background:linear-gradient(180deg,#fff,#FDE68A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.side{box-shadow:8px 0 32px rgba(0,0,0,.35)}
-.top{border-radius:16px !important;padding:24px !important;position:relative;overflow:hidden}
-.top::after{content:'✦ PGS ✦';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:28px;opacity:.25;color:#fff}
-.card{box-shadow:0 12px 32px rgba(15,42,90,.12) !important}
-.kpi{position:relative;overflow:hidden}
-.kpi::after{content:'';position:absolute;top:-10px;right:-10px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.6)}
-button.primary,button.green{font-weight:bold !important;text-transform:uppercase;letter-spacing:1px}
-table{border-radius:12px;overflow:hidden}
-table th{letter-spacing:1px;text-transform:uppercase;font-size:14px !important}
-#saleMsg{animation:bounceIn .5s ease both}
-
-/* ===== PGS V7 - Playfair Display + Poppins ===== */
-*{font-family:'Poppins', Arial, sans-serif !important}
-.side h1, .card h3, .top b, .side small{font-family:'Playfair Display', serif !important}
-.side h1{font-size:58px !important;letter-spacing:12px !important}
-.card h3{font-size:26px !important;font-weight:700 !important;letter-spacing:.4px}
-.top b{font-size:30px !important;letter-spacing:2px}
-.kpi b{font-family:'Poppins', sans-serif !important;font-weight:700 !important}
-table th{font-family:'Poppins', sans-serif !important;font-weight:600 !important}
-button.primary,button.green{font-family:'Poppins', sans-serif !important;font-weight:600 !important}
-input,select{font-family:'Poppins', sans-serif !important}
-
-/* ===== PGS V11 - COULEURS DU BENIN ===== */
-:root{--benin-green:#008751;--benin-red:#E8112D;--benin-yellow:#FCD116;--benin-green-dark:#006B3F}
-body{background:linear-gradient(180deg,#FFFDF0 0%,#F0FDF4 35%,#FEFCE8 70%,#FFF7ED 100%) !important}
-.side{background:linear-gradient(180deg,#006B3F 0%,#008751 40%,#E8112D 85%,#B30A1F 100%) !important;border-right:6px solid var(--benin-yellow)}
-.side h1{background:linear-gradient(180deg,#fff,#FCD116) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;background-clip:text !important}
-.side small{color:#FCD116 !important}
-.side button.active{background:linear-gradient(90deg,#FCD116,#FDE68A) !important;color:#006B3F !important}
-.side button:hover{background:#008751 !important;border-left:4px solid #FCD116}
-.top{background:linear-gradient(90deg,#006B3F,#008751,#FCD116,#E8112D,#006B3F) !important;background-size:300% 100% !important;border:3px solid #FCD116 !important}
-.top b{color:#fff !important}
-.top div{color:#FEF9C3 !important}
-.card{border-top:6px solid #008751 !important}
-.card:nth-child(2){border-top-color:#E8112D !important}
-.card:nth-child(3){border-top-color:#FCD116 !important}
-.kpi:nth-child(1){background:linear-gradient(180deg,#DCFCE7,#fff) !important;border:1px solid #008751}
-.kpi:nth-child(2){background:linear-gradient(180deg,#FEE2E2,#fff) !important;border:1px solid #E8112D}
-.kpi:nth-child(3){background:linear-gradient(180deg,#FEF9C3,#fff) !important;border:1px solid #FCD116}
-.kpi:nth-child(4){background:linear-gradient(180deg,#DCFCE7,#fff) !important;border:1px solid #008751}
-button.primary{background:linear-gradient(90deg,#008751,#006B3F) !important;box-shadow:0 6px 18px rgba(0,135,81,.35)}
-button.green{background:linear-gradient(90deg,#E8112D,#B30A1F) !important;box-shadow:0 6px 18px rgba(232,17,45,.3)}
-table th{background:linear-gradient(90deg,#006B3F,#008751) !important}
-.badge.green{background:#DCFCE7;color:#006B3F;border:1px solid #008751}
-.badge.red{background:#FEE2E2;color:#7F1D1D;border:1px solid #E8112D}
-input:focus,select:focus{border-color:#008751 !important;box-shadow:0 0 0 3px rgba(0,135,81,.2) !important}
-
-/* ===== PGS V13 - POLICE PLUS PETITE & COMPACTE ===== */
-body{font-size:13px !important}
-.side h1{font-size:34px !important;letter-spacing:6px !important}
-.side small{font-size:12px !important}
-.side button{font-size:13.5px !important;padding:9px 8px !important}
-.top{padding:14px !important}
-.top b{font-size:20px !important}
-.top div{font-size:12px !important}
-.main{padding:14px !important}
-.card{padding:14px !important;border-radius:12px !important}
-.card h3{font-size:18px !important;margin-bottom:10px}
-.card h4{font-size:15px !important}
-.kpi{padding:12px !important}
-.kpi b{font-size:19px !important}
-input,select{font-size:13.5px !important;padding:9px !important}
-button.primary,button.green{font-size:13.5px !important;padding:10px 14px !important}
-table th{font-size:12.5px !important}
-table td{font-size:13px !important;padding:7px !important}
-#lastSales,#alerts,#clientsList{font-size:13px !important;line-height:1.5}
-#saleMsg,#cashMsg,#lossMsg,#adminMsg{font-size:13.5px !important}
-
-/* ===== PGS V14 - COULEURS BASIQUES ===== */
-body{background:#F2F4F7 !important}
-.side{background:#1F2937 !important;border-right:none !important;box-shadow:2px 0 12px rgba(0,0,0,.12)}
-.side h1{background:none !important;-webkit-text-fill-color:#fff !important;color:#fff !important;text-shadow:none !important}
-.side small{color:#D1D5DB !important}
-.side button{color:#E5E7EB !important}
-.side button:hover{background:#374151 !important;border-left:none !important;box-shadow:none !important}
-.side button.active{background:#2563EB !important;color:#fff !important;box-shadow:none !important}
-.top{background:#fff !important;border:1px solid #E5E7EB !important;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.top b{color:#111827 !important}
-.top div{color:#6B7280 !important}
-.card{border-top:3px solid #2563EB !important;border:1px solid #E5E7EB !important;box-shadow:0 2px 8px rgba(0,0,0,.05) !important}
-.card:nth-child(2),.card:nth-child(3){border-top-color:#2563EB !important}
-.kpi{background:#fff !important;border:1px solid #E5E7EB !important}
-.kpi:nth-child(1),.kpi:nth-child(2),.kpi:nth-child(3),.kpi:nth-child(4){background:#fff !important;border:1px solid #E5E7EB !important}
-button.primary{background:#2563EB !important;box-shadow:none !important}
-button.green{background:#16A34A !important;box-shadow:none !important}
-table th{background:#1F2937 !important}
-.badge.green{background:#DCFCE7 !important;color:#166534 !important;border:1px solid #BBF7D0}
-.badge.red{background:#FEE2E2 !important;color:#991B1B !important;border:1px solid #FECACA}
-input,select{border:1px solid #D1D5DB !important}
-input:focus,select:focus{border-color:#2563EB !important;box-shadow:0 0 0 2px rgba(37,99,235,.15) !important}
-
-/* ===== PGS V15 - BANNIERES ===== */
-.banner-hero{background:linear-gradient(90deg,#111827,#2563EB,#0EA5E9);color:#fff;border-radius:16px;padding:22px;text-align:center;position:relative;overflow:hidden;margin-bottom:14px}
-.banner-hero::after{content:'PGS';position:absolute;right:16px;bottom:-18px;font-size:80px;font-weight:900;opacity:.12;color:#fff}
-.banner-hero h2{font-family:'Playfair Display',serif;font-size:28px;margin:0}
-.banner-hero p{margin:6px 0;color:#DBEAFE}
-.banner-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
-@media(max-width:700px){.banner-row{grid-template-columns:1fr}}
-.banner-mini{border-radius:14px;padding:16px;text-align:center;color:#fff}
-.banner-mini b{font-size:16px}
-.banner-mini small{opacity:.9}
-.b-green{background:linear-gradient(135deg,#065F46,#10B981)}
-.b-blue{background:linear-gradient(135deg,#1E3A8A,#3B82F6)}
-.b-orange{background:linear-gradient(135deg,#92400E,#F59E0B)}
-.b-red{background:linear-gradient(135deg,#7F1D1D,#EF4444)}
-.b-purple{background:linear-gradient(135deg,#4C1D95,#8B5CF6)}
-.banner-cta{background:#fff;border:2px dashed #2563EB;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px}
-
-/* ===== PGS V16 - PAGE CONNEXION ===== */
-#loginPage{position:fixed;inset:0;background:linear-gradient(180deg,#111827,#2563EB);display:flex;align-items:center;justify-content:center;z-index:10000;padding:16px}
-.login-box{background:#fff;border-radius:18px;padding:28px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:popIn .5s ease both}
-.login-box h1{font-family:'Playfair Display',serif;font-size:42px;margin:0;letter-spacing:6px;color:#111827}
-.login-box small{color:#6B7280}
-.login-box input{margin:8px 0}
-.login-box .hint{background:#FEF9C3;border:1px solid #FCD116;border-radius:10px;padding:10px;font-size:12.5px;margin-top:12px;text-align:left}
-
-/* ===== PGS V17 - STYLE GO BENIN COPIE ===== */
-#loginPage{position:fixed;inset:0;background:#fff;display:flex;z-index:10000;padding:0}
-.login-left{width:48%;background:#0F1E33;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;position:relative}
-.login-left h1{font-family:'Playfair Display',serif;font-size:52px;letter-spacing:8px;margin:10px 0}
-.login-left h2{font-size:26px;line-height:1.3;margin:14px 0}
-.login-left p{color:#CBD5E1;font-size:14px;line-height:1.6;max-width:360px}
-.login-left .slogan{position:absolute;bottom:28px;color:#FCD116;font-style:italic;font-size:13px}
-.login-right{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff}
-.login-box{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:28px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.06);animation:none}
-.login-box h1{display:none}
-.login-box input{background:#EEF2FF !important;border:1px solid #E5E7EB !important}
-.login-box button.primary{background:#E8112D !important;box-shadow:none !important}
-@media(max-width:800px){.login-left{display:none}.login-right{padding:12px}}
-/* Dashboard Go Benin style */
-body{background:#F8FAFC !important}
-.side{background:#0F1E33 !important;border-right:none !important;box-shadow:none !important}
-.side button{border-radius:8px !important}
-.side button.active{background:#E8112D !important;color:#fff !important}
-.side button:hover{background:#1E293B !important}
-.top{background:#fff !important;border:1px solid #E5E7EB !important;border-radius:12px !important}
-.card{border-top:none !important;border:1px solid #E5E7EB !important;box-shadow:0 2px 8px rgba(0,0,0,.04) !important;border-radius:14px !important}
-.kpi{border:1px solid #E5E7EB !important;background:#fff !important}
-button.primary{background:#E8112D !important}
-button.green{background:#008751 !important}
-table th{background:#0F1E33 !important}
-.banner-hero,.banner-row,.banner-cta{display:block} .banner-row{display:grid}
-
-/* ===== PGS V18 - NOUVELLE IDENTITE - Palette Proposée ===== */
-:root{--navy:#0F2340;--navy2:#1B3A5D;--gold:#C9A227;--gold-light:#FDE68A;--cream:#FAF7F0;--slate:#475569;--mint:#0E9A6B}
-body{background:#FAF7F0 !important}
-.side{background:linear-gradient(180deg,#0F2340 0%,#1B3A5D 100%) !important;border-right:4px solid #C9A227 !important}
-.side h1{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important}
-.side small{color:#C9A227 !important}
-.side button{color:#E2E8F0 !important}
-.side button.active{background:linear-gradient(90deg,#C9A227,#FDE68A) !important;color:#0F2340 !important;font-weight:700 !important}
-.side button:hover{background:#1B3A5D !important;border-left:3px solid #C9A227}
-.top{background:#fff !important;border-bottom:3px solid #C9A227 !important}
-.top b{color:#0F2340 !important}
-.card{border:1px solid #E7E0C8 !important;border-top:4px solid #C9A227 !important;box-shadow:0 6px 20px rgba(15,35,64,.08) !important;background:#fff !important}
-.kpi{background:linear-gradient(180deg,#FAF7F0,#fff) !important;border:1px solid #E7E0C8 !important}
-button.primary{background:linear-gradient(90deg,#0F2340,#1B3A5D) !important}
-button.green{background:linear-gradient(90deg,#0E9A6B,#0F2340) !important}
-table th{background:#0F2340 !important}
-.login-left{background:linear-gradient(180deg,#0F2340,#1B3A5D) !important}
-.login-left .slogan{color:#C9A227 !important}
-.login-box button.primary{background:#0F2340 !important}
-
-/* ===== PGS V19 - BLEU NOIR BLANC JAUNE ROUGE VERT ===== */
-:root{--blue:#2563EB;--blue-dark:#1E3A8A;--black:#111111;--white:#FFFFFF;--yellow:#FCD116;--red:#DC2626;--green:#16A34A}
-body{background:#FFFFFF !important}
-.side{background:#111111 !important;border-right:5px solid #FCD116 !important}
-.side h1{color:#FFFFFF !important;-webkit-text-fill-color:#fff !important;background:none !important}
-.side h1 span{color:#FCD116 !important}
-.side small{color:#FCD116 !important}
-.side button{color:#FFFFFF !important;border-left:4px solid transparent}
-.side button.active{background:#2563EB !important;color:#fff !important;border-left:4px solid #FCD116 !important}
-.side button:hover{background:#1E3A8A !important;border-left:4px solid #16A34A}
-.top{background:#FFFFFF !important;border-bottom:4px solid #2563EB !important;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.top b{color:#111111 !important}
-.card{border:1px solid #E5E7EB !important;border-top:5px solid #2563EB !important;box-shadow:0 4px 14px rgba(0,0,0,.06) !important;background:#fff !important}
-.card:nth-child(2){border-top-color:#16A34A !important}
-.card:nth-child(3){border-top-color:#FCD116 !important}
-.card:nth-child(4){border-top-color:#DC2626 !important}
-.kpi{background:#fff !important;border:2px solid #111111 !important}
-.kpi:nth-child(1){border-color:#2563EB !important}
-.kpi:nth-child(2){border-color:#16A34A !important}
-.kpi:nth-child(3){border-color:#FCD116 !important}
-.kpi:nth-child(4){border-color:#DC2626 !important}
-button.primary{background:#DC2626 !important;color:#fff !important}
-button.green{background:#16A34A !important}
-button{border:1px solid #111111 !important}
-table th{background:#111111 !important;color:#FCD116 !important}
-.badge.green{background:#DCFCE7 !important;color:#166534 !important;border:1px solid #16A34A}
-.badge.red{background:#FEE2E2 !important;color:#991B1B !important;border:1px solid #DC2626}
-.login-left{background:#111111 !important;border-right:5px solid #FCD116}
-.login-left h1{color:#fff !important}
-.login-left .slogan{color:#FCD116 !important}
-.login-box button.primary{background:#DC2626 !important}
-.banner-hero{background:linear-gradient(90deg,#111111,#2563EB) !important}
-
-/* ===== PGS V20 - RETOUR COULEURS V16 + BANNIERES VISIBLES ===== */
-body{background:#F2F4F7 !important}
-.side{background:#1F2937 !important;border-right:none !important;box-shadow:2px 0 12px rgba(0,0,0,.12)}
-.side h1{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important}
-.side small{color:#D1D5DB !important}
-.side button{color:#E5E7EB !important;border-left:none !important}
-.side button:hover{background:#374151 !important;border-left:none !important}
-.side button.active{background:#2563EB !important;color:#fff !important;border-left:none !important}
-.top{background:#fff !important;border:1px solid #E5E7EB !important;border-bottom:none !important;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.top b{color:#111827 !important}
-.card{border:1px solid #E5E7EB !important;border-top:3px solid #2563EB !important;box-shadow:0 2px 8px rgba(0,0,0,.05) !important;background:#fff !important}
-.kpi{background:#fff !important;border:1px solid #E5E7EB !important}
-button.primary{background:#2563EB !important;box-shadow:none !important;border:none !important}
-button.green{background:#16A34A !important;border:none !important}
-button{border:1px solid #D1D5DB !important}
-table th{background:#1F2937 !important;color:#fff !important}
-.badge.green{background:#DCFCE7 !important;color:#166534 !important;border:1px solid #BBF7D0}
-.badge.red{background:#FEE2E2 !important;color:#991B1B !important;border:1px solid #FECACA}
-.login-left{background:linear-gradient(180deg,#1F2937,#2563EB) !important;border-right:none !important}
-.login-left .slogan{color:#fff !important;opacity:.9}
-.login-box button.primary{background:#2563EB !important}
-/* Bannieres V20 - visibles mais couleurs V16 */
-.banner-hero{background:linear-gradient(90deg,#1F2937,#2563EB,#0EA5E9) !important;border:2px solid #2563EB !important;box-shadow:0 8px 20px rgba(0,0,0,.12) !important}
-.banner-hero h2 span{color:#BFDBFE !important}
-.banner-hero .hero-btn{background:#2563EB !important;border:1px solid #fff !important}
-.banner-mini{border:1px solid #E5E7EB !important;box-shadow:0 4px 12px rgba(0,0,0,.08) !important}
-.banner-cta{background:#fff !important;border:2px dashed #2563EB !important;color:#111827 !important}
-.banner-cta small{color:#6B7280 !important}
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F2A5A">
+<title>PGS Natitingou — Gestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--ink:#0F2A5A;--bg:#F2F4F8;--card:#fff;--line:#DDE3EC;--mute:#5B6B82;--ok:#008751;--gold:#FCD116;--bad:#C8102E}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#142033;font:16px/1.45 Barlow,system-ui,sans-serif}
+h1,h2{margin:0;font-family:'Barlow Condensed',sans-serif}
+small,.mute{color:var(--mute);font-size:14px}small{display:block}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;margin:4px 0 10px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #7FA6F5;outline-offset:1px}
+label{display:block;font-weight:500;font-size:14px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.go{background:var(--ok)}.ghost{background:#E8ECF3;color:var(--ink)}.bad{background:var(--bad)}.big{width:100%;padding:16px;font-size:18px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:4px solid var(--gold)}
+header h1{font-size:24px;letter-spacing:.5px}header small{color:#B9C7E3}header button{background:#ffffff1f;padding:8px 12px}
+main{max-width:880px;margin:0 auto;padding:12px 12px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--mute);border-radius:0;padding:14px 4px;border-top:3px solid transparent}
+nav button.on{color:var(--ink);border-top-color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.r{display:flex;align-items:center;gap:10px}.off{opacity:.45}
+.amt{font:700 20px 'Barlow Condensed',sans-serif;white-space:nowrap}
+.add,.q{width:44px;height:44px;padding:0;font-size:22px;background:var(--ok)}.q{background:#E8ECF3;color:var(--ink)}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg button{flex:1;background:#E8ECF3;color:var(--ink)}.seg .on{background:var(--ink);color:#fff}
+.ticket{background:var(--ink);color:#fff;border-top:5px solid var(--gold);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px}
+.ticket b{font:700 38px 'Barlow Condensed',sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpis div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.kpis b{display:block;font:700 28px 'Barlow Condensed',sans-serif;color:var(--ink)}
+.warn{background:#FFF6D6;border:1px solid #F0DB8A;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.stk{font:700 26px 'Barlow Condensed',sans-serif}.stk.low{color:var(--bad)}
+.edit{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0 10px;align-items:end}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--ink)}
+#login form{background:#fff;border-top:6px solid var(--gold);border-radius:10px;padding:24px;width:100%;max-width:380px}
+#login h1{font-size:44px;color:var(--ink)}#err{color:var(--bad);min-height:22px;font-weight:500}
+dialog{border:0;border-radius:12px;padding:20px;width:92%;max-width:380px}dialog::backdrop{background:#0008}
+#toast{position:fixed;left:12px;right:12px;bottom:78px;max-width:520px;margin:auto;background:#142033;color:#fff;padding:12px 14px;border-radius:8px;z-index:20}
+#toast.err{background:var(--bad)}
+@media print{#app,#login,#toast{display:none!important}dialog{position:static;width:100%;box-shadow:none;padding:0}dialog::backdrop{display:none}.noprint{display:none}}
 </style></head>
 <body>
-<div id="loginPage"><div class="login-left"><div style="font-size:48px">🏗️</div><h1>PGS</h1><div style="color:#FCD116;font-weight:bold;letter-spacing:2px">NATITINGOU</div><h2>Pilotez votre quincaillerie<br>en toute sécurité</h2><p>Ventes, stock, clients, caisse, fournisseurs, factures et reporting — centralisés et tracés.</p><div class="slogan">Proche de vous, toujours plus loin !</div></div><div class="login-right"><div class="login-box"><h3 style="font-size:20px;margin:0">Espace collaborateur</h3><p style="color:#6B7280;font-size:13px">Les comptes sont créés uniquement par l'administrateur</p><label style="font-size:13px;text-align:left;display:block;font-weight:600">E-mail professionnel</label><input id="loginPhone" placeholder="Ex : 0197407811" value="0197407811"><label style="font-size:13px;text-align:left;display:block;font-weight:600">Mot de passe</label><input id="loginPass" type="password" placeholder="Mot de passe" value="pgs123"><label style="font-size:13px;text-align:left;display:block;font-weight:600">Rôle</label><select id="loginRole"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><button class="primary" onclick="doLogin()" style="width:100%;margin-top:12px">Se connecter</button><p id="loginError" style="color:#DC2626;font-size:13px"></p><p style="font-size:12.5px;color:#6B7280"><a href="#" onclick="alert('Demande au PDG de réinitialiser ton mot de passe.')">Mot de passe oublié ?</a></p><div class="hint"><b>Comptes démo :</b><br>PDG : 0197407811 / pgs123<br>Gérant : 0197000001 / gerant123<br>Caissière : 0197000002 / caisse123<br>Livreur : 0197000003 / livreur123</div></div></div></div><div class="layout"><div class="side"><h1>PGS</h1><small>Natitingou - Quincaillerie</small><p style="margin-top:18px;opacity:.9">Connecté : <b id="roleLabel">PDG</b></p><label>Rôle</label><select id="role" style="color:#000"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><button onclick="setRole()" class="primary" style="margin-top:8px;width:100%;text-align:center">Changer de rôle</button><button onclick="logout()" style="margin-top:8px;width:100%;text-align:center;background:#DC2626;color:#fff;border:0;padding:11px;border-radius:8px;cursor:pointer">🚪 Déconnexion</button><hr style="opacity:.3"><button onclick="show('dash')" id="b-dash" class="active">📊 Dashboard</button><button onclick="show('vitrine')" id="b-vitrine" style="background:#FCD116;color:#006B3F;font-weight:bold">🌟 Vitrine Publique - Clients</button><button onclick="show('vente')" id="b-vente">🛒 Nouvelle Vente</button><button onclick="show('produits')" id="b-produits">📦 Produits & Stock</button><button onclick="show('clients')" id="b-clients">👥 Clients & Crédits</button><button onclick="show('caisse')" id="b-caisse">💰 Caisse du soir</button><button onclick="show('fournisseurs')" id="b-fournisseurs">🚚 Fournisseurs 🔒 PDG</button><button onclick="show('admin')" id="b-admin">⚙️ Administration 🔒 PDG</button><button onclick="show('recap')" id="b-recap">📋 Récapitulatif Situation & Charges</button><button onclick="show('factures')" id="b-factures">🧾 Factures</button><button onclick="show('corrections')" id="b-corrections">✏️ Corrections à valider</button></div>
-<div class="main"><div class="top"><div style="text-align:left"><b style="font-size:20px">Bonjour Moussiliou</b><div style="color:#6B7280;font-size:13px">Vue boutique — PGS Natitingou</div></div><div style="display:flex;gap:10px;align-items:center"><span style="border:1px solid #E5E7EB;border-radius:20px;padding:6px 12px;font-size:13px;color:#6B7280">🔍 Recherche globale</span><span>🔔</span><span style="background:#E8112D;color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold">MA</span><span style="font-size:13px"><b>Moussiliou ADJIBADE</b><br><small style="color:#6B7280">Administrateur</small></span></div><div style="font-size:15px;color:#475569">Quincaillerie • Gestion Professionnelle • </div><div style="font-size:13px;color:#94A3B8">✦ Excellence • Confiance • Qualité • Élégance ✦</div><span id="dateLabel"></span></div>
+<section id="login"><form id="lf">
+  <h1>PGS</h1><p class="mute" style="margin:0 0 14px">Natitingou — gestion de la quincaillerie</p>
+  <label>Téléphone<input id="ph" inputmode="tel" autocomplete="username" required></label>
+  <label>Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p id="err" role="alert"></p><button class="go big">Se connecter</button>
+</form></section>
 
-<div id="page-dash">
-<div class="banner-hero"><h2>✦ PGS NATITINGOU ✦</h2><p>La quincaillerie de confiance — Fer • Ciment • Tôle • Carreaux • Peinture</p><p style="font-size:13px">📞 0197407811 &nbsp;•&nbsp; 📍 Natitingou &nbsp;•&nbsp; 🚚 Livraison rapide</p></div>
-<div class="banner-row">
-<div class="banner-mini b-green"><b>🔥 PROMO SEMAINE</b><br><small>Tôle 0,14 vert<br><b>1 950 FCFA</b> au lieu de 2 100 FCFA</small></div>
-<div class="banner-mini b-blue"><b>🚚 LIVRAISON</b><br><small>Commande avant 16h<br>Livré le jour même</small></div>
-<div class="banner-mini b-orange"><b>⭐ GROS CLIENTS</b><br><small>À partir de 100 000 FCFA<br>Livraison gratuite</small></div>
-</div>
-<div class="banner-cta"><b>💬 Commande sur WhatsApp en 1 clic</b><br><small>Choisis un produit dans Vitrine, clique sur Commander, le message est déjà écrit.</small></div>
-<div class="card" style="background:linear-gradient(135deg,#0F2A5A 0%,#1D4ED8 40%,#059669 75%,#C9A227 100%);color:#fff;border:none"><h3 style="color:#fff;font-size:28px">Bienvenue chez PGS Natitingou ✦</h3><p style="color:#FEF3C7;font-size:17px">La quincaillerie de confiance à Natitingou — Fer, Ciment, Tôle, Carreaux, Peinture & Plus</p><p style="color:#fff;font-size:15px">Gérez vos ventes, votre stock et vos clients avec élégance, en temps réel.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><span style="background:rgba(255,255,255,.2);padding:8px 14px;border-radius:20px">⭐ 100+ Produits</span><span style="background:rgba(255,255,255,.2);padding:8px 14px;border-radius:20px">🚚 Livraison Rapide</span><span style="background:rgba(255,255,255,.2);padding:8px 14px;border-radius:20px">💳 Espèces • MTN • Moov • Celtiis</span></div></div><div class="card"><h3>Les 3 chiffres du matin</h3><div class="grid"><div class="kpi">Ventes hier / Aujourd'hui<br><b id="ca">0 FCFA</b><br><small>Chiffre d'affaires</small></div><div class="kpi">Bénéfice du mois<br><b id="benef">0 FCFA</b><br><small>Sur ventes validées</small></div><div class="kpi">Stock faible<br><b id="low">-</b><br><small>Produits à réapprovisionner</small></div><div class="kpi">Valeur du stock<br><b id="valStock">-</b></div></div></div><div class="card"><h3>📈 Ventes de la semaine</h3><div style="display:flex;align-items:flex-end;gap:12px;justify-content:center;height:120px"><div style="width:40px;background:linear-gradient(180deg,#1D4ED8,#0F2A5A);height:40%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Lun</div><div style="width:40px;background:linear-gradient(180deg,#059669,#065F46);height:65%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Mar</div><div style="width:40px;background:linear-gradient(180deg,#C9A227,#92400E);height:55%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Mer</div><div style="width:40px;background:linear-gradient(180deg,#6D28D9,#4C1D95);height:85%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Jeu</div><div style="width:40px;background:linear-gradient(180deg,#1D4ED8,#0F2A5A);height:70%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Ven</div><div style="width:40px;background:linear-gradient(180deg,#059669,#065F46);height:95%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Sam</div><div style="width:40px;background:linear-gradient(180deg,#9CA3AF,#4B5563);height:30%;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-bottom:6px">Dim</div></div><p style="color:#64748B">Exemple visuel - tes vraies ventes apparaîtront ici après ta première semaine</p></div><div class="card"><h3>Dernières ventes</h3><div id="lastSales">Aucune vente pour l'instant. Fais ta première vraie vente.</div></div><div class="card"><h3>Alertes stock</h3><div id="alerts"></div></div></div>
-
-<div id="page-vente" class="hidden"><div class="card"><h3>🛒 Nouvelle vente réelle</h3><input id="client" placeholder="Nom client - ex: Moussa, maçon - 0197..."><select id="prod"></select><input id="qty" type="number" value="1" min="1"><select id="type"><option>Détail</option><option>Gros</option></select><select id="pay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><button class="green" onclick="addSale()">Valider la vente</button><p id="saleMsg" style="color:#15803D;font-weight:bold"></p><p><small>La vente déduit le stock, augmente le CA, et si Crédit, ajoute la dette au client.</small></p></div></div>
-
-<div id="page-produits" class="hidden"><div class="card"><h3>Produits & Stock - Prix modifiable en 1 clic</h3><input id="search" placeholder="Rechercher : fer, tôle, carreau..." oninput="render()"><select id="catFilter" onchange="render()"><option value="">Toutes catégories</option></select><table><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix détail</th><th>Stock</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="card"><h3>Ajouter un produit</h3><input id="newName" placeholder="Nom produit"><input id="newPrice" type="number" placeholder="Prix détail"><input id="newStock" type="number" placeholder="Stock initial"><button class="primary" onclick="addProduct()">Ajouter</button></div><div class="card"><h3>Inventaire / Perte</h3><p>Déclare une casse / perte / vol : choisis un produit, mets la quantité perdue, le stock baisse et c'est tracé.</p><select id="lossProd"></select><input id="lossQty" type="number" value="1"><select id="lossMotif"><option>Casse</option><option>Perte</option><option>Vol</option></select><button class="primary" onclick="addLoss()">Déclarer perte</button><p id="lossMsg"></p></div></div>
-
-<div id="page-clients" class="hidden"><div class="card"><h3>Clients & Crédits</h3><input id="newClientName" placeholder="Nom client"><input id="newClientPhone" placeholder="Téléphone"><select id="newClientType"><option>Particulier</option><option>Maçon</option><option>Entreprise</option><option>Chantier</option></select><button class="primary" onclick="addClient()">Ajouter client</button><div id="clientsList" style="margin-top:12px"></div></div></div>
-
-<div id="page-caisse" class="hidden"><div class="card"><h3>💰 Caisse du soir</h3><p>Fond de caisse du matin : <b>50 000 FCFA</b></p><p>Espèces attendues = Fond + Ventes Espèces</p><p><b id="cashExpected">50 000 FCFA</b></p><input id="cashCounted" type="number" placeholder="Espèces comptées ce soir"><button class="primary" onclick="closeCash()">Clôturer la caisse</button><p id="cashMsg"></p><div id="cashDetail"></div></div></div>
-
-<div id="page-fournisseurs" class="hidden"><div id="fourContent"></div></div>
-<div id="page-admin" class="hidden"><div id="adminContent"></div></div>
-</div></div>
-
-<div id="page-recap" class="hidden">
-<div class="card"><h3>📋 Récapitulatif Situation & Charges</h3><p style="color:#64748B">Vue claire : ce que tu as gagné, ce que tu as dépensé, ce qu'il te reste.</p>
-<div class="grid">
-<div class="kpi" style="background:linear-gradient(180deg,#D1FAE5,#fff)">💰 Total Ventes<br><b id="recapVentes">0 FCFA</b><br><small>Chiffre d'affaires total</small></div>
-<div class="kpi" style="background:linear-gradient(180deg,#DBEAFE,#fff)">📈 Bénéfice estimé<br><b id="recapBenef">0 FCFA</b><br><small>Ventes - Coût achat estimé</small></div>
-<div class="kpi" style="background:linear-gradient(180deg,#FEF3C7,#fff)">🧾 Charges<br><b id="recapCharges">0 FCFA</b><br><small>Total des charges enregistrées</small></div>
-<div class="kpi" style="background:linear-gradient(180deg,#EDE9FE,#fff)">🏦 Solde Net<br><b id="recapNet">0 FCFA</b><br><small>Bénéfice - Charges</small></div>
-</div></div>
-<div class="card"><h3>➕ Ajouter une charge</h3><p>Ex : Transport, Loyer, Électricité, Salaire, Emballage, Autre</p><input id="chargeLabel" placeholder="Nom de la charge - ex: Transport Natitingou"><input id="chargeAmount" type="number" placeholder="Montant FCFA"><select id="chargeCat"><option>Transport</option><option>Loyer</option><option>Électricité</option><option>Salaire</option><option>Emballage</option><option>Autre</option></select><button class="primary" onclick="addCharge()">Ajouter la charge</button><p id="chargeMsg"></p><div id="chargesList" style="margin-top:12px"></div></div>
-<div class="card"><h3>📊 Situation du jour</h3><div id="situationJour"></div></div>
-
-<div class="card"><h3>📋 Liste des opérations - Modifier / Supprimer</h3>
-<p>Toutes tes opérations : ventes + charges. Tu peux modifier ou supprimer chaque ligne.</p>
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
-<button class="primary" onclick="filterOps('tout')">Tout</button>
-<button class="primary" onclick="filterOps('vente')">Ventes</button>
-<button class="primary" onclick="filterOps('charge')">Charges</button>
-</div>
-<div id="opsList"></div>
-</div>
-<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
-
+<div id="app" hidden>
+  <header><div><h1>PGS Natitingou</h1><small id="who"></small></div><button data-act="logout">Quitter</button></header>
+  <main id="view"></main><nav id="nav"></nav>
 </div>
 
-<div id="page-factures" class="hidden">
-<div class="card"><h3>🧾 Factures</h3><p>Après chaque vente validée, clique sur « Faire la facture » pour générer la facture du client.</p><div id="facturesList"></div><div id="facturePreview" style="display:none;border:2px solid #0F2A5A;border-radius:12px;padding:20px;margin-top:14px;background:#fff;text-align:center"><h2 style="font-family:'Playfair Display',serif">PGS - NATITINGOU</h2><p>Quincaillerie • Fer • Ciment • Tôle • Carreaux • Peinture</p><hr><div id="factureContent"></div><button class="primary" onclick="window.print()">🖨️ Imprimer / PDF</button> <button onclick="document.getElementById('facturePreview').style.display='none'">Fermer</button></div></div>
-</div>
+<dialog id="tk"></dialog>
+<dialog id="ask"><form method="dialog"><p id="askT" style="font-weight:600"></p><input id="askI"><div class="r"><button value="cancel" class="ghost">Annuler</button><button value="ok" class="go">Confirmer</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
 
-<div id="page-corrections" class="hidden">
-<div class="card"><h3>✏️ Corrections - Gérant valide</h3><p><b>Caissière :</b> si tu fais une erreur, ne supprime pas la vente. Fais une demande ici.<br><b>Gérant / PDG :</b> tu vois les demandes, tu valides ou tu refuses.</p>
-<div id="correctionInfo"></div>
-<h4>Demander une correction (Caissière)</h4><select id="corrSale"></select><input id="corrMotif" placeholder="Motif - ex: Mauvais produit, mauvaise quantité, mauvais prix"><button class="primary" onclick="requestCorrection()">Envoyer la demande</button><p id="corrMsg"></p>
-<h4 style="margin-top:16px">Demandes en attente</h4><div id="correctionsList"></div></div>
-</div>
-
-<div id="page-vitrine" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#006B3F 0%,#008751 35%,#FCD116 65%,#E8112D 100%);color:#fff;border:none"><h3 style="color:#fff;font-size:32px">🌟 PGS NATITINGOU</h3><p style="color:#FEF9C3;font-size:19px">La quincaillerie de confiance à Natitingou</p><p style="color:#fff">Fer • Ciment • Tôle • Carreaux • Peinture • Plomberie • Électricité</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a href="https://wa.me/229197407811?text=Bonjour%20PGS%2C%20je%20veux%20commander" target="_blank" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold">💬 Commander sur WhatsApp</a><a href="tel:+229197407811" style="background:#fff;color:#006B3F;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold">📞 Appeler : 0197407811</a></div><p style="margin-top:12px;font-size:14px">📍 Natitingou, Bénin • 🕐 Lun - Sam : 7h30 - 19h • 🚚 Livraison à Natitingou et environs</p></div>
-<div class="card"><h3>🔥 Offres de la semaine</h3><div class="grid"><div class="kpi" style="border:2px solid #E8112D"><span style="background:#E8112D;color:#fff;padding:4px 10px;border-radius:20px">PROMO -10%</span><br><b>Tôle 0,14 vert</b><br><span style="text-decoration:line-through;color:#999">2 100 FCFA</span> <b style="color:#E8112D">1 950 FCFA</b><br><button class="primary" onclick="orderWhatsApp('Tôle 0,14 vert')">💬 Commander</button></div><div class="kpi" style="border:2px solid #E8112D"><span style="background:#E8112D;color:#fff;padding:4px 10px;border-radius:20px">PROMO</span><br><b>Fer de 12</b><br><b>5 450 FCFA</b><br><small>Stock disponible</small><br><button class="primary" onclick="orderWhatsApp('Fer de 12')">💬 Commander</button></div><div class="kpi" style="border:2px solid #E8112D"><span style="background:#E8112D;color:#fff;padding:4px 10px;border-radius:20px">GROS CLIENT</span><br><b>Carreau 60x60 LG</b><br><b>5 500 FCFA</b><br><small>À partir de 20 cartons : prix gros</small><br><button class="primary" onclick="orderWhatsApp('Carreau 60x60 LG')">💬 Commander</button></div></div></div>
-
-<div class="banner-row"><div class="banner-mini b-red"><b>🏗️ CONSTRUCTION</b><br><small>Fer • Ciment • Tôle</small></div><div class="banner-mini b-purple"><b>🏠 FINITION</b><br><small>Carreaux • Peinture</small></div><div class="banner-mini b-blue"><b>🔧 PLOMBERIE & ÉLEC</b><br><small>Tuyaux • WC • Fils</small></div></div>
-<div class="card"><h3>🛍️ Nos produits les plus demandés</h3><p>Choisis un produit, clique sur Commander, ça ouvre WhatsApp avec le message déjà écrit.</p><div id="vitrineList"></div></div>
-<div class="card"><h3>⭐ Ce que disent nos clients</h3><p>« <i>PGS c'est rapide, jamais de rupture sur le Fer de 12. Je recommande.</i> »<br><b>— Moussa, Maçon à Natitingou</b></p><p>« <i>J'ai commandé sur WhatsApp, livré le jour même. Très sérieux.</i> »<br><b>— Dame du chantier, Natitingou</b></p><p>« <i>Les prix sont clairs, la facture est propre. C'est mon fournisseur.</i> »<br><b>— Entreprise BTP, Natitingou</b></p></div>
-<div class="card"><h3>🚚 Livraison</h3><p><b>Commande avant 16h, livré le jour même à Natitingou.</b><br>À partir de 100 000 FCFA, livraison gratuite à Natitingou.<br><a href="https://wa.me/229197407811?text=Bonjour%20PGS%2C%20je%20veux%20une%20livraison" target="_blank" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;display:inline-block;margin-top:10px;font-weight:bold">💬 Demander une livraison sur WhatsApp</a></p></div>
-</div>
 <script>
-let PRODUCTS=[]; let SALES=[]; let CLIENTS=[{nom:'Moussiliou ADJIBADE - Fournisseur',tel:'0197407811',type:'Fournisseur',dette:0}]; let ROLE='PDG';
-document.getElementById('dateLabel').textContent=new Date().toLocaleDateString('fr-FR');
-function fmt(n){return n.toLocaleString('fr-FR')+' FCFA'}
-async function load(){ try{ const r=await fetch('products.json'); PRODUCTS=await r.json(); }catch(e){} const cats=[...new Set(PRODUCTS.map(p=>p.categorie))]; const cf=document.getElementById('catFilter'); cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cf.appendChild(o)}); render(); }
-function show(id){ const pages=document.querySelectorAll("[id^='page-']"); pages.forEach(p=>{p.classList.add("page")}); ['dash','vente','produits','clients','caisse','fournisseurs','admin','recap','factures','corrections','vitrine'].forEach(p=>{document.getElementById('page-'+p).classList.toggle('hidden',p!==id); document.getElementById('b-'+p).classList.toggle('active',p===id)}); if(id==='fournisseurs') renderFour(); if(id==='admin') renderAdmin(); if(id==='clients') renderClients(); if(id==='caisse') renderCash(); }
-function setRole(){ ROLE=document.getElementById('role').value; document.getElementById('roleLabel').textContent=ROLE; alert('Connecté en tant que : '+ROLE); show('dash'); }
-function render(){ const q=(document.getElementById('search').value||'').toLowerCase(); const cat=document.getElementById('catFilter').value; const tb=document.getElementById('tbody'); const sel=document.getElementById('prod'); const lossSel=document.getElementById('lossProd'); tb.innerHTML=''; sel.innerHTML=''; lossSel.innerHTML=''; let val=0, low=0; PRODUCTS.filter(p=>(!cat||p.categorie===cat)&&p.nom.toLowerCase().includes(q)).forEach(p=>{ val+=p.prix_detail*p.stock; if(p.stock<=10) low++; const tr=document.createElement('tr'); tr.innerHTML=`<td>${p.nom}</td><td>${p.categorie}</td><td><input type="number" value="${p.prix_detail}" onchange="changePrice('${p.nom}',this.value)" style="width:110px"></td><td>${p.stock}</td><td><span class="badge ${p.stock===0?'red':'green'}">${p.stock===0?'Rupture':p.stock<=10?'Faible':'OK'}</span></td>`; tb.appendChild(tr); }); PRODUCTS.forEach(p=>{ const o=document.createElement('option'); o.text=p.nom+' - '+fmt(p.prix_detail)+' - Stock '+p.stock; o.value=p.nom; sel.appendChild(o); const o2=document.createElement('option'); o2.text=p.nom; o2.value=p.nom; lossSel.appendChild(o2); }); const ca=SALES.filter(s=>!s.annulee).reduce((a,s)=>a+s.total,0); document.getElementById('ca').textContent=fmt(ca); document.getElementById('benef').textContent=fmt(Math.round(ca*0.2)); document.getElementById('low').textContent=low+' produits'; document.getElementById('valStock').textContent=fmt(PRODUCTS.reduce((a,p)=>a+p.prix_detail*p.stock,0)); document.getElementById('alerts').innerHTML=PRODUCTS.filter(p=>p.stock<=10).slice(0,10).map(p=>`• ${p.nom} : ${p.stock} restants`).join('<br>')||'Aucune alerte'; document.getElementById('lastSales').innerHTML=SALES.slice(-5).reverse().map(s=>`• ${s.client} - ${s.qty} x ${s.nom} = ${fmt(s.total)} - ${s.pay}`).join('<br>')||'Aucune vente'; }
-function changePrice(nom,v){ const p=PRODUCTS.find(x=>x.nom===nom); if(p) p.prix_detail=parseInt(v||0); render(); }
-function addSale(){ const name=document.getElementById('prod').value; const p=PRODUCTS.find(x=>x.nom===name); const q=parseInt(document.getElementById('qty').value||1); const pay=document.getElementById('pay').value; const client=document.getElementById('client').value||'Client'; if(!p) return; if(p.stock<q){ document.getElementById('saleMsg').textContent='Stock insuffisant : reste '+p.stock; return; } p.stock-=q; const total=p.prix_detail*q; SALES.push({client,nom:p.nom,qty:q,total,pay}); if(pay==='Crédit'){ let c=CLIENTS.find(x=>x.nom===client); if(!c){c={nom:client,tel:'',type:'Particulier',dette:0};CLIENTS.push(c)} c.dette+=total; } document.getElementById('saleMsg').textContent='✅ Vente validée : '+client+' - '+q+' x '+p.nom+' = '+fmt(total)+' - '+pay; render(); }
-function addProduct(){ const n=document.getElementById('newName').value; const pr=parseInt(document.getElementById('newPrice').value||0); const st=parseInt(document.getElementById('newStock').value||0); if(!n) return; PRODUCTS.push({nom:n,categorie:'À classer',prix_detail:pr,stock:st}); render(); alert('Produit ajouté'); }
-function addLoss(){ const n=document.getElementById('lossProd').value; const q=parseInt(document.getElementById('lossQty').value||1); const m=document.getElementById('lossMotif').value; const p=PRODUCTS.find(x=>x.nom===n); if(p) p.stock=Math.max(0,p.stock-q); document.getElementById('lossMsg').textContent='Perte déclarée : '+q+' x '+n+' - '+m; render(); }
-function renderClients(){ document.getElementById('clientsList').innerHTML=CLIENTS.map(c=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>${c.nom}</b> - ${c.tel||''} - ${c.type} - Dette : <b style="color:${c.dette>0?'red':'green'}">${fmt(c.dette||0)}</b> ${c.dette>0?`<button onclick="payDebt('${c.nom}')">Remboursé</button>`:''}</div>`).join(''); }
-function addClient(){ const n=document.getElementById('newClientName').value; const t=document.getElementById('newClientPhone').value; const ty=document.getElementById('newClientType').value; if(!n) return; CLIENTS.push({nom:n,tel:t,type:ty,dette:0}); renderClients(); }
-function payDebt(nom){ const c=CLIENTS.find(x=>x.nom===nom); if(c) c.dette=0; renderClients(); }
-function renderCash(){ const esp=SALES.filter(s=>s.pay==='Espèces').reduce((a,s)=>a+s.total,0); const mtn=SALES.filter(s=>s.pay==='MTN').reduce((a,s)=>a+s.total,0); document.getElementById('cashExpected').textContent=fmt(50000+esp); document.getElementById('cashDetail').innerHTML=`Espèces ventes : ${fmt(esp)}<br>MTN : ${fmt(mtn)}<br>Moov / Celtiis / Virement : voir ventes`; }
-function closeCash(){ const counted=parseInt(document.getElementById('cashCounted').value||0); const esp=SALES.filter(s=>s.pay==='Espèces').reduce((a,s)=>a+s.total,0); const attendu=50000+esp; const ecart=counted-attendu; document.getElementById('cashMsg').textContent='Caisse clôturée. Attendu : '+fmt(attendu)+' - Compté : '+fmt(counted)+' - Écart : '+fmt(ecart); }
-function renderFour(){ const el=document.getElementById('fourContent'); if(ROLE!=='PDG'){ el.innerHTML=`<div class="card"><div class="locked">🔒 <b>Réservé PDG seul</b><br>Tu es connecté en tant que ${ROLE}. Seul le PDG peut voir les fournisseurs, les arrivages et les dettes fournisseurs.</div></div>`; return; } el.innerHTML=`<div class="card"><h3>Fournisseurs - PDG seul</h3><p><b>Moussiliou ADJIBADE</b> - 0197407811 - Ciment, Fer, Peinture, Quincaillerie<br>Montant dû : <b>0 FCFA</b></p><h4>Nouvel arrivage</h4><input id="arrProd" placeholder="Produit reçu"><input id="arrQty" type="number" placeholder="Quantité"><input id="arrTotal" type="number" placeholder="Montant total"><button class="primary" onclick="addArrival()">Enregistrer arrivage</button><p id="arrMsg"></p></div>`; }
-function addArrival(){ const n=document.getElementById('arrProd').value; const q=parseInt(document.getElementById('arrQty').value||0); const p=PRODUCTS.find(x=>x.nom===n); if(p) p.stock+=q; document.getElementById('arrMsg').textContent='Arrivage enregistré : '+q+' x '+n; render(); }
-function renderAdmin(){ const el=document.getElementById('adminContent'); if(ROLE!=='PDG'){ el.innerHTML=`<div class="card"><div class="locked">🔒 <b>Administration - Réservé PDG seul</b><br>Seul le PDG peut créer, modifier ou supprimer des comptes.</div></div>`; return; } el.innerHTML=`<div class="card"><h3>⚙️ Administration - PDG seul</h3><p><b>Comptes utilisateurs</b> - Crée tes comptes ici. En version finale, ils seront dans Supabase > Table Editor > users.</p><input id="adminName" placeholder="Nom complet"><input id="adminPhone" placeholder="Téléphone"><select id="adminRole"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><button class="primary" onclick="addUser()">Créer un compte</button><p id="adminMsg"></p><h4>Comptes existants</h4><div id="usersList"></div><h4 style="margin-top:16px">Paramètres boutique</h4><p>Nom : PGS Natitingou<br>Fond de caisse : 50 000 FCFA<br>Couleurs : Bleu + Blanc</p><h4>Règles de sécurité</h4><p>✅ Fournisseurs = PDG seul<br>✅ Modifier / Supprimer vente = PDG + Gérant<br>✅ Demande correction = Caissière</p></div>`; document.getElementById('usersList').innerHTML=CLIENTS.filter(c=>c.type!=='Fournisseur').map(c=>`• ${c.nom} - ${c.type}<br>`).join('')||'Aucun compte - crée le premier'; }
-function addUser(){ const n=document.getElementById('adminName').value; const t=document.getElementById('adminPhone').value; const r=document.getElementById('adminRole').value; if(!n) return; CLIENTS.push({nom:n,tel:t,type:r,dette:0}); document.getElementById('adminMsg').textContent='✅ Compte créé : '+n+' - '+r; renderAdmin(); }
+// ▼▼ À REMPLIR : Supabase > Project Settings > API
+const CFG={url:'COLLER_ICI_PROJECT_URL',key:'COLLER_ICI_ANON_PUBLIC_KEY'};
+// ▲▲
+const sb=supabase.createClient(CFG.url,CFG.key);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=n=>Math.round(n||0).toLocaleString('fr-FR')+' FCFA';
+const ROLES={PDG:'PDG',Gerant:'Gérant',Caissiere:'Caissière',Livreur:'Livreur'};
+const TABS={vente:['Vente','PDG Gerant Caissiere'],stock:['Stock','PDG Gerant Caissiere Livreur'],credits:['Crédits','PDG Gerant Caissiere'],caisse:['Caisse','PDG Gerant Caissiere'],bilan:['Bilan','PDG Gerant']};
+let me=null,P=[],CL=[],cart=new Map(),type='Detail',tab='vente',cv='',pv='Espèces',rng='jour';
+const mgr=()=>['PDG','Gerant'].includes(me.role);
+const pr=p=>type==='Gros'&&p.prix_gros>0?p.prix_gros:p.prix_detail;
+const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const isoDay=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let tt;function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'err':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)}
+function ask(t,ph){return new Promise(r=>{const d=$('#ask');$('#askT').textContent=t;$('#askI').value='';$('#askI').placeholder=ph||'';d.onclose=()=>r(d.returnValue==='ok'?$('#askI').value.trim():null);d.showModal()})}
 
-let CHARGES=[]; let CORRECTIONS=[]; let LAST_SALE=null;
-function addCharge(){ const l=document.getElementById('chargeLabel').value; const a=parseInt(document.getElementById('chargeAmount').value||0); const c=document.getElementById('chargeCat').value; if(!l||!a) return; CHARGES.push({label:l,amount:a,cat:c,date:new Date().toLocaleDateString('fr-FR')}); document.getElementById('chargeMsg').textContent='✅ Charge ajoutée : '+l+' - '+fmt(a); renderRecap(); }
-function renderRecap(){ const ventes=SALES.filter(s=>!s.annulee).reduce((a,s)=>a+s.total,0); const benef=Math.round(ventes*0.2); const charges=CHARGES.reduce((a,c)=>a+c.amount,0); const net=benef-charges; document.getElementById('recapVentes').textContent=fmt(ventes); document.getElementById('recapBenef').textContent=fmt(benef); document.getElementById('recapCharges').textContent=fmt(charges); document.getElementById('recapNet').textContent=fmt(net); document.getElementById('chargesList').innerHTML=CHARGES.map((c,i)=>`• ${c.date} - ${c.cat} - ${c.label} : <b>${fmt(c.amount)}</b> <button onclick="CHARGES.splice(${i},1);renderRecap()">Supprimer</button>`).join('<br>')||'Aucune charge pour l\'instant'; const esp=SALES.filter(s=>s.pay==='Espèces').reduce((a,s)=>a+s.total,0); document.getElementById('situationJour').innerHTML=`Ventes aujourd'hui : <b>${SALES.length}</b><br>Total ventes : <b>${fmt(ventes)}</b><br>Espèces : <b>${fmt(esp)}</b><br>Charges : <b>${fmt(charges)}</b><br>Solde net : <b>${fmt(net)}</b>`; }
-function renderFactures(){ const isManager=(ROLE==='Gérant'||ROLE==='PDG'); document.getElementById('facturesList').innerHTML=SALES.map((s,i)=>{ if(s.annulee) return `<div style="padding:10px;border-bottom:1px solid #eee;opacity:.6;background:#FEF2F2">❌ ANNULÉE - Facture N° <b>PGS-${1000+i}</b> - ${s.client} - ${s.qty} x ${s.nom} = <b>${fmt(s.total)}</b> - Motif : ${s.motifAnnulation||''}</div>`; return `<div style="padding:10px;border-bottom:1px solid #eee">Facture N° <b>PGS-${1000+i}</b> - ${s.client} - ${s.qty} x ${s.nom} = <b>${fmt(s.total)}</b> - ${s.pay} <button class="primary" onclick="showFacture(${i})">🧾 Faire la facture</button> ${isManager?`<button onclick="cancelSale(${i})" style="background:#DC2626;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer">🗑️ Annuler la vente</button>`:`<button onclick="requestCancel(${i})" style="background:#F59E0B;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer">⚠️ Demander annulation</button>`}</div>`; }).join('')||'Aucune vente - fais ta première vente pour générer une facture'; }
-function cancelSale(i){ const motif=prompt('Motif d\'annulation de la vente PGS-'+(1000+i)+' ? Ex : Erreur produit, client a annulé, double vente'); if(motif===null) return; const s=SALES[i]; if(!s||s.annulee) return; s.annulee=true; s.motifAnnulation=motif||'Erreur'; const p=PRODUCTS.find(x=>x.nom===s.nom); if(p) p.stock+=s.qty; if(s.pay==='Crédit'){ const c=CLIENTS.find(x=>x.nom===s.client); if(c) c.dette=Math.max(0,(c.dette||0)-s.total); } alert('✅ Vente annulée. Stock restauré : +'+s.qty+' x '+s.nom); render(); renderFactures(); renderRecap(); renderCorrections(); }
-function requestCancel(i){ const motif=prompt('Pourquoi demander l\'annulation de cette vente ?'); if(!motif) return; const s=SALES[i]; CORRECTIONS.push({saleIdx:i, sale:s, motif:'DEMANDE ANNULATION : '+motif, statut:'En attente - Annulation demandée', par:ROLE, type:'annulation'}); alert('✅ Demande d\'annulation envoyée au Gérant. Va dans Corrections pour suivre.'); renderCorrections(); }
-function validateCorrection(i,statut){ const c=CORRECTIONS[i]; c.statut=statut; if(statut==='Validée' && c.type==='annulation'){ const s=SALES[c.saleIdx]; if(s && !s.annulee){ s.annulee=true; s.motifAnnulation=c.motif; const p=PRODUCTS.find(x=>x.nom===s.nom); if(p) p.stock+=s.qty; } } renderCorrections(); renderFactures(); render(); renderRecap(); }
+/* ---------- Connexion ---------- */
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';
+  const email=$('#ph').value.replace(/\D/g,'')+'@pgs.app';
+  const {data,error}=await sb.auth.signInWithPassword({email,password:$('#pw').value});
+  if(error)return $('#err').textContent='Téléphone ou mot de passe incorrect.';
+  enter(data.user)});
+async function enter(u){
+  const {data}=await sb.from('profiles').select('nom,role,actif').eq('id',u.id).single();
+  if(!data||!data.actif){await sb.auth.signOut();$('#login').hidden=false;$('#app').hidden=true;return $('#err').textContent='Compte sans rôle actif. Contactez le PDG.'}
+  me={id:u.id,...data};$('#login').hidden=true;$('#app').hidden=false;
+  $('#who').textContent=me.nom+' — '+ROLES[me.role];$('#pw').value='';
+  const ok=Object.entries(TABS).filter(([,v])=>v[1].split(' ').includes(me.role));
+  $('#nav').innerHTML=ok.map(([k,v])=>`<button data-act="tab" data-id="${k}">${v[0]}</button>`).join('');
+  await loadProducts();
+  if(me.role!=='Livreur'){const {data:c}=await sb.from('clients').select('nom').order('nom');CL=(c||[]).map(x=>x.nom)}
+  go(me.role==='Livreur'?'stock':'vente')}
+async function loadProducts(){const {data,error}=await sb.from('products').select('*').eq('actif',true).order('categorie').order('nom');if(error)toast(error.message,1);P=data||[]}
+function go(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===t));({vente:vVente,stock:vStock,credits:vCredits,caisse:vCaisse,bilan:vBilan})[t]()}
 
-function showFacture(i){ const s=SALES[i]; document.getElementById('facturePreview').style.display='block'; document.getElementById('factureContent').innerHTML=`<p><b>Facture N° PGS-${1000+i}</b> - ${new Date().toLocaleDateString('fr-FR')}</p><p>Client : <b>${s.client}</b></p><table style="width:100%"><tr><th>Produit</th><th>Qté</th><th>Prix</th><th>Total</th></tr><tr><td>${s.nom}</td><td>${s.qty}</td><td>${fmt(s.total/s.qty)}</td><td>${fmt(s.total)}</td></tr></table><p style="margin-top:12px"><b>Total à payer : ${fmt(s.total)}</b><br>Paiement : ${s.pay}<br>Merci pour votre confiance - PGS Natitingou</p>`; document.getElementById('facturePreview').scrollIntoView({behavior:'smooth'}); }
-function requestCorrection(){ const idx=document.getElementById('corrSale').value; const motif=document.getElementById('corrMotif').value; if(motif==='') {document.getElementById('corrMsg').textContent='Écris le motif de la correction'; return;} const s=SALES[idx]; if(!s) return; CORRECTIONS.push({saleIdx:idx, sale:s, motif, statut:'En attente', par:ROLE}); document.getElementById('corrMsg').textContent='✅ Demande envoyée au Gérant'; renderCorrections(); }
-function renderCorrections(){ const sel=document.getElementById('corrSale'); sel.innerHTML=''; SALES.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent='PGS-'+(1000+i)+' - '+s.client+' - '+s.nom+' - '+fmt(s.total);sel.appendChild(o)}); const isManager=(ROLE==='Gérant'||ROLE==='PDG'); document.getElementById('correctionInfo').innerHTML=isManager?`<div style="background:#DCFCE7;padding:12px;border-radius:10px">✅ Tu es <b>${ROLE}</b> - Tu peux valider ou refuser les corrections.</div>`:`<div style="background:#FEF3C7;padding:12px;border-radius:10px">👀 Tu es <b>${ROLE}</b> - Tu peux demander une correction, seul le Gérant / PDG peut la valider.</div>`; document.getElementById('correctionsList').innerHTML=CORRECTIONS.map((c,i)=>`<div style="padding:12px;border:1px solid #E2E8F0;border-radius:10px;margin:8px 0">Demande de <b>${c.par}</b> - Vente PGS-${1000+c.saleIdx} - ${c.sale.client} - ${c.sale.nom} - ${fmt(c.sale.total)}<br>Motif : <b>${c.motif}</b><br>Statut : <b>${c.statut}</b> ${c.statut==='En attente'&&isManager?`<button class="primary" onclick="validateCorrection(${i},'Validée')">✅ Valider</button> <button onclick="validateCorrection(${i},'Refusée')">❌ Refuser</button>`:''} ${c.statut==='Validée'?'<br><small>Correction validée - corrige la vente dans Produits / Ventes si besoin, la demande est tracée.</small>':''}</div>`).join('')||'Aucune demande de correction'; }
-// validateCorrection V9 ci-dessus
-// Hook render to also update new pages + add facture button after sale
-const _origAddSale = addSale;
-addSale = function(){ _origAddSale(); if(SALES.length>0){ LAST_SALE=SALES[SALES.length-1]; document.getElementById('saleMsg').innerHTML=document.getElementById('saleMsg').textContent+'<br><button class="primary" onclick="show(\'factures\');renderFactures()">🧾 Faire la facture de cette vente</button>'; } renderRecap(); renderFactures(); renderCorrections(); };
-const _origShow = show;
-show = function(id){ _origShow(id); if(id==='recap') renderRecap(); if(id==='factures') renderFactures(); if(id==='corrections') renderCorrections(); };
+/* ---------- Vente ---------- */
+function vVente(){$('#view').innerHTML=`<div class="card"><div class="seg">
+ <button data-act="type" data-id="Detail" class="${type==='Detail'?'on':''}">Détail</button><button data-act="type" data-id="Gros" class="${type==='Gros'?'on':''}">Gros</button></div>
+ <input id="q" type="search" placeholder="Chercher : ciment, fer, tôle, carreau…" autocomplete="off"><div id="plist"></div></div><div class="card" id="cart"></div>`;drawList();drawCart()}
+function drawList(){const q=($('#q')?.value||'').toLowerCase();
+ $('#plist').innerHTML=P.filter(p=>p.nom.toLowerCase().includes(q)).slice(0,40).map(p=>`<div class="row ${p.stock<=0?'off':''}"><div><b>${esc(p.nom)}</b><small>${esc(p.categorie)}</small><small>Stock : ${p.stock}</small></div>
+ <div class="r"><span class="amt">${F(pr(p))}</span><button class="add" data-act="add" data-id="${p.id}" ${p.stock<=0?'disabled':''} aria-label="Ajouter ${esc(p.nom)}">+</button></div></div>`).join('')||'<p class="mute">Aucun produit trouvé. Vérifiez l\'orthographe ou importez le catalogue dans Stock.</p>'}
+function drawCart(){const L=[...cart].map(([id,q])=>({p:P.find(x=>x.id===id),q})).filter(l=>l.p);const tot=L.reduce((a,l)=>a+pr(l.p)*l.q,0);
+ $('#cart').innerHTML=L.length?L.map(l=>`<div class="row"><div><b>${esc(l.p.nom)}</b><small>${F(pr(l.p))} × ${l.q}</small></div>
+ <div class="r"><button class="q" data-act="dec" data-id="${l.p.id}" aria-label="Moins">−</button><b>${l.q}</b><button class="q" data-act="inc" data-id="${l.p.id}" aria-label="Plus">+</button></div></div>`).join('')+`
+ <label style="margin-top:10px">Client<input id="cl" list="cls" value="${esc(cv)}" placeholder="Nom (obligatoire pour un crédit)"><datalist id="cls">${CL.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+ <label>Paiement<select id="pay">${['Espèces','MTN','Moov','Celtiis','Virement','Crédit'].map(m=>`<option ${m===pv?'selected':''}>${m}</option>`).join('')}</select></label>
+ <div class="ticket"><span>Total à payer</span><b>${F(tot)}</b></div><button class="go big" data-act="sell">Valider la vente</button>`
+ :'<p class="mute">Panier vide. Touchez + sur un produit pour l\'ajouter à la vente.</p>'}
+async function sell(){
+ if(!navigator.onLine)return toast('Hors connexion : la vente ne peut pas être enregistrée.',1);
+ const lines=[...cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{nom:p.nom,q,pu:pr(p)}});const client=cv.trim(),mode=pv;
+ const b=$('[data-act=sell]');b.disabled=true;
+ const {data,error}=await sb.rpc('create_sale',{p_client:client,p_type:type,p_mode:mode,p_items:[...cart].map(([id,qte])=>({id,qte}))});
+ b.disabled=false;if(error)return toast(error.message,1);
+ cart.clear();cv='';pv='Espèces';if(client&&!CL.includes(client))CL.push(client);await loadProducts();ticket(data,lines,client,mode);vVente()}
+function ticket(d,lines,client,mode){$('#tk').innerHTML=`<div style="text-align:center"><h2 style="font-size:30px">PGS NATITINGOU</h2><small>Quincaillerie — Tél. 0197407811</small></div>
+ <p><b>${esc(d.numero)}</b><small>${new Date().toLocaleString('fr-FR')}</small><small>Client : ${esc(client||'Comptoir')}</small></p>
+ ${lines.map(l=>`<div class="row"><span>${esc(l.nom)}<small>${l.q} × ${F(l.pu)}</small></span><b>${F(l.q*l.pu)}</b></div>`).join('')}
+ <div class="ticket"><span>Total</span><b>${F(d.total)}</b></div><p class="mute">Paiement : ${esc(mode)}. Merci de votre confiance.</p>
+ <div class="r noprint"><button class="ghost" data-act="close">Fermer</button><button data-act="print">Imprimer</button></div>`;$('#tk').showModal()}
 
-let OPS_FILTER='tout'; let EDITING=null;
-function filterOps(f){ OPS_FILTER=f; renderOps(); }
-function renderOps(){
-  let items=[];
-  SALES.forEach((s,i)=>{ if(!s.annulee) items.push({type:'vente', idx:i, label:s.client+' - '+s.qty+' x '+s.nom, amount:s.total, date:'Vente', sale:s}); });
-  CHARGES.forEach((c,i)=>{ items.push({type:'charge', idx:i, label:c.cat+' - '+c.label, amount:c.amount, date:c.date, charge:c}); });
-  let filtered = OPS_FILTER==='tout'? items : items.filter(x=>x.type===OPS_FILTER);
-  const isManager=(ROLE==='Gérant'||ROLE==='PDG');
-  document.getElementById('opsList').innerHTML = filtered.length? filtered.map((it,pi)=>{
-    const editBtn = isManager? `<button class="primary" onclick="openEdit('${it.type}',${it.idx})" style="padding:8px 12px">✏️ Modifier</button>` : `<button onclick="alert('Seul Gérant / PDG peut modifier. Demande une correction.')" style="padding:8px 12px">✏️ Modifier</button>`;
-    const delBtn = isManager? `<button onclick="deleteOp('${it.type}',${it.idx})" style="background:#DC2626;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer">🗑️ Supprimer</button>` : `<button onclick="alert('Seul Gérant / PDG peut supprimer. Demande une correction.')" style="padding:8px 12px">🗑️ Supprimer</button>`;
-    return `<div style="padding:12px;border:1px solid #E2E8F0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div style="text-align:left"><b>${it.type==='vente'?'🛒 Vente':'🧾 Charge'}</b> - ${it.label}<br><small>${it.date} - <b>${fmt(it.amount)}</b></small></div><div style="display:flex;gap:8px">${editBtn}${delBtn}</div></div>`;
-  }).join('') : 'Aucune opération pour ce filtre.';
-}
-function deleteOp(type, idx){
-  if(!confirm('Supprimer cette opération ? Le stock sera restauré si c\'est une vente.')) return;
-  if(type==='vente'){ const s=SALES[idx]; if(s && !s.annulee){ s.annulee=true; s.motifAnnulation='Supprimée depuis Récapitulatif'; const p=PRODUCTS.find(x=>x.nom===s.nom); if(p) p.stock+=s.qty; if(s.pay==='Crédit'){ const c=CLIENTS.find(x=>x.nom===s.client); if(c) c.dette=Math.max(0,(c.dette||0)-s.total); } } }
-  else { CHARGES.splice(idx,1); }
-  render(); renderRecap(); renderFactures(); renderOps(); alert('✅ Opération supprimée');
-}
-function openEdit(type, idx){
-  EDITING={type, idx};
-  const m=document.getElementById('editModal'); m.style.display='flex';
-  if(type==='vente'){ const s=SALES[idx]; document.getElementById('editTitle').textContent='Modifier la vente PGS-'+(1000+idx); document.getElementById('editLabel').value=s.client; document.getElementById('editAmount').value=s.total; document.getElementById('editQty').value=s.qty; document.getElementById('editPay').value=s.pay; document.getElementById('editQty').style.display='block'; }
-  else { const c=CHARGES[idx]; document.getElementById('editTitle').textContent='Modifier la charge'; document.getElementById('editLabel').value=c.label; document.getElementById('editAmount').value=c.amount; document.getElementById('editQty').style.display='none'; }
-}
-function closeEdit(){ document.getElementById('editModal').style.display='none'; EDITING=null; }
-function saveEdit(){
-  if(!EDITING) return;
-  const label=document.getElementById('editLabel').value; const amount=parseInt(document.getElementById('editAmount').value||0);
-  if(EDITING.type==='vente'){ const s=SALES[EDITING.idx]; const oldQty=s.qty; const newQty=parseInt(document.getElementById('editQty').value||oldQty); const oldTotal=s.total; const p=PRODUCTS.find(x=>x.nom===s.nom); if(p){ p.stock += oldQty - newQty; } s.client=label||s.client; s.qty=newQty; s.total=amount||s.total; s.pay=document.getElementById('editPay').value; if(s.pay==='Crédit'){ const c=CLIENTS.find(x=>x.nom===s.client); if(c) c.dette=Math.max(0,(c.dette||0)-oldTotal+s.total); } }
-  else { const c=CHARGES[EDITING.idx]; c.label=label||c.label; c.amount=amount||c.amount; }
-  closeEdit(); render(); renderRecap(); renderFactures(); renderOps(); alert('✅ Opération modifiée');
-}
-// hook renderRecap to also render ops
-const _origRenderRecap = renderRecap;
-renderRecap = function(){ _origRenderRecap(); renderOps(); };
+/* ---------- Stock ---------- */
+async function vStock(){const m=mgr();$('#view').innerHTML=`${m?`<div class="card"><b>Nouveau produit</b><div class="edit" style="margin-top:8px">
+ <label>Nom<input id="np_n"></label><label>Catégorie<input id="np_c" placeholder="Ciment, Fer…"></label><label>Prix détail<input id="np_p" type="number" min="0"></label><label>Stock<input id="np_s" type="number" min="0"></label>
+ <button class="go" data-act="newp" style="margin-bottom:10px">Ajouter</button></div>${me.role==='PDG'&&!P.length?'<button data-act="import" class="big">Importer le catalogue (products.json)</button>':''}</div>`:''}
+ <input id="sq" type="search" placeholder="Chercher un produit" autocomplete="off"><div id="slist"></div>`;drawStock()}
+function drawStock(){const q=($('#sq')?.value||'').toLowerCase(),m=mgr();
+ $('#slist').innerHTML=P.filter(p=>p.nom.toLowerCase().includes(q)).map(p=>`<div class="card srow"><div><b>${esc(p.nom)}</b><small>${esc(p.categorie)}</small></div><div class="stk ${p.stock<=p.seuil?'low':''}">${p.stock}</div>
+ ${m?`<div class="edit" data-id="${p.id}"><label>Achat<input type="number" min="0" data-f="prix_achat" value="${p.prix_achat}"></label><label>Gros<input type="number" min="0" data-f="prix_gros" value="${p.prix_gros}"></label>
+ <label>Détail<input type="number" min="0" data-f="prix_detail" value="${p.prix_detail}"></label><label>Entrée stock<input type="number" data-f="delta" placeholder="0"></label>
+ <button class="go" data-act="save" data-id="${p.id}" style="margin-bottom:10px">Enregistrer</button></div>`:`<div class="mute">${F(p.prix_detail)}</div>`}</div>`).join('')||'<p class="mute">Aucun produit.</p>'}
+async function saveProd(id){const el=document.querySelector(`.edit[data-id="${id}"]`),g=f=>+el.querySelector(`[data-f=${f}]`).value||0;
+ const {error}=await sb.from('products').update({prix_achat:g('prix_achat'),prix_gros:g('prix_gros'),prix_detail:g('prix_detail')}).eq('id',id);if(error)return toast(error.message,1);
+ const d=g('delta');if(d){const r=await sb.rpc('adjust_stock',{p_product:id,p_delta:d,p_motif:'Ajustement manuel'});if(r.error)return toast(r.error.message,1)}
+ await loadProducts();drawStock();toast('Produit enregistré.')}
+async function newProd(){const n=$('#np_n').value.trim();if(!n)return toast('Donnez un nom au produit.',1);
+ const {error}=await sb.from('products').insert({nom:n,categorie:$('#np_c').value.trim()||'À classer',prix_detail:+$('#np_p').value||0,prix_gros:+$('#np_p').value||0,stock:+$('#np_s').value||0});
+ if(error)return toast(error.code==='23505'?'Ce produit existe déjà.':error.message,1);await loadProducts();vStock();toast('Produit ajouté.')}
+async function importP(){try{const j=await (await fetch('products.json')).json();
+ const rows=j.map(x=>({nom:x.nom,categorie:x.categorie||'À classer',prix_detail:x.prix_detail||0,prix_gros:x.prix_detail||0,stock:x.stock||0}));
+ const {error}=await sb.from('products').upsert(rows,{onConflict:'nom',ignoreDuplicates:true});if(error)throw error;
+ await loadProducts();vStock();toast(rows.length+' produits importés. Renseignez maintenant les prix d\'achat.')}catch(e){toast(e.message||'Import impossible.',1)}}
 
-function orderWhatsApp(nom){ const msg=encodeURIComponent('Bonjour PGS, je veux commander : '+nom+' - C\'est combien ? Merci.'); window.open('https://wa.me/229197407811?text='+msg,'_blank'); }
-function renderVitrine(){ const el=document.getElementById('vitrineList'); if(!el) return; const top=PRODUCTS.slice(0,12); el.innerHTML=top.map(p=>`<div style="padding:12px;border:1px solid #E2E8F0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div style="text-align:left"><b>${p.nom}</b><br><small>${p.categorie} - Stock : ${p.stock}</small><br><b style="color:#006B3F">${fmt(p.prix_detail)}</b> ${p.prix_detail>0&&p.nom.includes('0,14 vert')?'<span style="background:#E8112D;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px">PROMO</span>':''}</div><button class="primary" onclick="orderWhatsApp('${p.nom.replace(/'/g,"")}')">💬 Commander</button></div>`).join(''); }
-const _origLoadV = load;
-load = async function(){ await _origLoadV(); renderVitrine(); };
+/* ---------- Crédits ---------- */
+async function vCredits(){const {data,error}=await sb.from('clients').select('id,nom,telephone,solde_du').gt('solde_du',0).order('solde_du',{ascending:false});if(error)return toast(error.message,1);
+ const L=data||[],tot=L.reduce((a,c)=>a+c.solde_du,0);
+ $('#view').innerHTML=`<div class="kpis"><div>Total dû par les clients<b>${F(tot)}</b></div><div>Clients débiteurs<b>${L.length}</b></div></div>`+
+ (L.map(c=>`<div class="card"><div class="row" style="border:0;padding:0"><div><b>${esc(c.nom)}</b><small>${esc(c.telephone||'')}</small></div><span class="amt" style="color:var(--bad)">${F(c.solde_du)}</span></div>
+ <div class="r" style="margin-top:8px"><input type="number" min="1" id="pd-${c.id}" placeholder="Montant reçu" style="margin:0"><button class="go" data-act="pay" data-id="${c.id}">Encaisser</button></div></div>`).join('')||'<p class="mute">Aucun crédit en cours.</p>')}
+async function payDebt(id){const m=+$('#pd-'+id).value;if(!(m>0))return toast('Saisissez le montant reçu.',1);
+ const {error}=await sb.rpc('pay_debt',{p_client:id,p_montant:m});if(error)return toast(error.message,1);toast('Paiement enregistré : '+F(m));vCredits()}
 
-const USERS={'0197407811':{pass:'pgs123',role:'PDG',nom:'PDG PGS'},'0197000001':{pass:'gerant123',role:'Gérant',nom:'Gérant'},'0197000002':{pass:'caisse123',role:'Caissière',nom:'Caissière'},'0197000003':{pass:'livreur123',role:'Livreur',nom:'Livreur'}};
-function doLogin(){ const phone=document.getElementById('loginPhone').value.trim(); const pass=document.getElementById('loginPass').value; const roleSel=document.getElementById('loginRole').value; const u=USERS[phone]; if(!u || u.pass!==pass){ document.getElementById('loginError').textContent='❌ Téléphone ou mot de passe incorrect. Vérifie les comptes démo ci-dessous.'; return; } if(u.role!==roleSel){ document.getElementById('loginError').textContent='⚠️ Ce téléphone est pour le rôle '+u.role+', pas '+roleSel+'. Choisis '+u.role+'.'; return; } document.getElementById('loginPage').style.display='none'; ROLE=u.role; document.getElementById('role').value=u.role; document.getElementById('roleLabel').textContent=u.nom+' ('+u.role+')'; document.getElementById('loginError').textContent=''; alert('Bienvenue '+u.nom+' - PGS Natitingou'); show('dash'); }
-function logout(){ document.getElementById('loginPage').style.display='flex'; document.getElementById('loginPass').value=''; }
-// Add logout button in sidebar after role changer
-load();
+/* ---------- Caisse ---------- */
+async function vCaisse(){const {data,error}=await sb.from('sales').select('total,mode_paiement,annulee').gte('date',day0().toISOString());if(error)return toast(error.message,1);
+ const S=(data||[]).filter(s=>!s.annulee),by=m=>S.filter(s=>s.mode_paiement===m).reduce((a,s)=>a+s.total,0);
+ const {data:cl}=await sb.from('cash_closings').select('*').eq('date',isoDay()).eq('user_id',me.id);const done=cl&&cl[0];
+ $('#view').innerHTML=`<div class="card"><h2 style="font-size:26px">Caisse du jour</h2><small>${me.role==='Caissiere'?'Vos ventes uniquement':'Toutes les ventes du jour'}</small>
+ <div class="kpis" style="margin-top:10px"><div>Espèces<b>${F(by('Espèces'))}</b></div><div>MTN<b>${F(by('MTN'))}</b></div><div>Moov<b>${F(by('Moov'))}</b></div><div>Celtiis<b>${F(by('Celtiis'))}</b></div><div>Virement<b>${F(by('Virement'))}</b></div><div>Crédit<b>${F(by('Crédit'))}</b></div></div>
+ ${done?`<div class="warn">Caisse clôturée aujourd'hui. Attendu ${F(done.attendu)}, compté ${F(done.compte)}, écart <b>${F(done.ecart)}</b>.</div>`:`
+ <label>Fond de caisse du matin<input id="fond" type="number" min="0" value="50000"></label>
+ <label>Espèces comptées ce soir<input id="cnt" type="number" min="0" placeholder="Montant compté"></label>
+ <button class="go big" data-act="close-cash" data-id="${by('Espèces')}">Clôturer la caisse</button>`}</div>`}
+async function closeCash(esp){const f=+$('#fond').value||0,c=$('#cnt').value;if(c==='')return toast('Saisissez les espèces comptées.',1);
+ const att=f+esp,cmp=+c;const {error}=await sb.from('cash_closings').insert({date:isoDay(),fond:f,attendu:att,compte:cmp,ecart:cmp-att});
+ if(error)return toast(error.code==='23505'?'Caisse déjà clôturée aujourd\'hui.':error.message,1);toast('Caisse clôturée. Écart : '+F(cmp-att));vCaisse()}
+
+/* ---------- Bilan (PDG / Gérant) ---------- */
+async function vBilan(){const s=new Date();if(rng==='jour')s.setHours(0,0,0,0);else s.setDate(s.getDate()-30);const iso=s.toISOString();
+ const [a,b]=await Promise.all([sb.from('sales').select('id,numero,total,mode_paiement,annulee,date,clients(nom),sale_items(quantite,prix_unitaire,prix_achat)').gte('date',iso).order('date',{ascending:false}),
+  sb.from('charges').select('*').gte('date',iso).order('date',{ascending:false})]);
+ if(a.error)return toast(a.error.message,1);const S=a.data||[],C=b.data||[],ok=S.filter(x=>!x.annulee);
+ const ca=ok.reduce((t,x)=>t+x.total,0),ch=C.reduce((t,x)=>t+x.montant,0);let marge=0,sans=0;
+ ok.forEach(x=>x.sale_items.forEach(i=>{marge+=i.quantite*(i.prix_unitaire-i.prix_achat);if(!i.prix_achat)sans++}));
+ $('#view').innerHTML=`<div class="seg"><button data-act="rng" data-id="jour" class="${rng==='jour'?'on':''}">Aujourd'hui</button><button data-act="rng" data-id="mois" class="${rng==='mois'?'on':''}">30 jours</button></div>
+ ${sans?`<div class="warn"><b>${sans} ligne(s) de vente sans prix d'achat.</b> La marge ci-dessous est surestimée : renseignez les prix d'achat dans Stock.</div>`:''}
+ <div class="kpis"><div>Ventes<b>${F(ca)}</b></div><div>Marge réelle<b>${F(marge)}</b></div><div>Charges<b>${F(ch)}</b></div><div>Résultat<b style="color:${marge-ch<0?'var(--bad)':'var(--ok)'}">${F(marge-ch)}</b></div></div>
+ <div class="card"><b>Ajouter une charge</b><div class="edit" style="margin-top:8px"><label>Libellé<input id="ch_l"></label>
+ <label>Catégorie<select id="ch_c">${['Transport','Loyer','Électricité','Salaire','Emballage','Autre'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Montant<input id="ch_m" type="number" min="1"></label>
+ <button class="go" data-act="addch" style="margin-bottom:10px">Enregistrer</button></div>${C.map(c=>`<div class="row"><span>${esc(c.libelle)}<small>${esc(c.categorie)}, ${new Date(c.date).toLocaleDateString('fr-FR')}</small></span><b>${F(c.montant)}</b></div>`).join('')}</div>
+ <div class="card"><b>Ventes</b>${S.map(x=>`<div class="row ${x.annulee?'off':''}"><div><b>${esc(x.numero)}</b>${x.annulee?' (annulée)':''}<small>${esc(x.clients?.nom||'Comptoir')}</small><small>${new Date(x.date).toLocaleString('fr-FR')}, ${esc(x.mode_paiement)}</small></div>
+ <div class="r"><span class="amt">${F(x.total)}</span>${x.annulee?'':`<button class="bad" data-act="cancel" data-id="${x.id}">Annuler</button>`}</div></div>`).join('')||'<p class="mute">Aucune vente sur la période.</p>'}</div>`}
+async function addCharge(){const l=$('#ch_l').value.trim(),m=+$('#ch_m').value;if(!l||!(m>0))return toast('Libellé et montant sont obligatoires.',1);
+ const {error}=await sb.from('charges').insert({libelle:l,categorie:$('#ch_c').value,montant:m});if(error)return toast(error.message,1);toast('Charge enregistrée.');vBilan()}
+async function cancelSale(id){const motif=await ask('Motif de l\'annulation','Ex. : erreur de produit, client a annulé');if(!motif)return;
+ const {error}=await sb.rpc('cancel_sale',{p_sale:id,p_motif:motif});if(error)return toast(error.message,1);await loadProducts();toast('Vente annulée, stock remis.');vBilan()}
+
+/* ---------- Événements ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const id=t.dataset.id;
+ switch(t.dataset.act){
+  case 'tab':go(id);break;
+  case 'logout':await sb.auth.signOut();location.reload();break;
+  case 'type':type=id;vVente();break;
+  case 'add':{const p=P.find(x=>x.id===id),n=cart.get(id)||0;if(n+1>p.stock)return toast('Stock maximum atteint : '+p.stock,1);cart.set(id,n+1);drawCart();break}
+  case 'inc':{const p=P.find(x=>x.id===id),n=cart.get(id);if(n+1>p.stock)return toast('Stock maximum atteint : '+p.stock,1);cart.set(id,n+1);drawCart();break}
+  case 'dec':{const n=cart.get(id)-1;n>0?cart.set(id,n):cart.delete(id);drawCart();break}
+  case 'sell':sell();break;
+  case 'print':window.print();break;
+  case 'close':$('#tk').close();break;
+  case 'save':saveProd(id);break;case 'newp':newProd();break;case 'import':importP();break;
+  case 'pay':payDebt(id);break;case 'close-cash':closeCash(+id);break;
+  case 'rng':rng=id;vBilan();break;case 'addch':addCharge();break;case 'cancel':cancelSale(id);break}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='q')drawList();if(i==='sq')drawStock();if(i==='cl')cv=e.target.value;if(i==='pay')pv=e.target.value});
+addEventListener('offline',()=>toast('Vous êtes hors connexion. Les ventes ne seront pas enregistrées.',1));
+addEventListener('online',()=>toast('Connexion rétablie.'));
+sb.auth.getSession().then(({data})=>data.session&&enter(data.session.user));
 </script></body></html>
