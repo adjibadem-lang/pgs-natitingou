@@ -1,0 +1,6 @@
+-- V21 RLS EXEMPLE (à adapter à vos tables)
+-- Ne jamais using(true). Exemple:
+-- alter table products enable row level security;
+-- create policy "lecture equipe" on products for select using (auth.role()='authenticated');
+-- create policy "ecriture pdg gerant" on products for all using (exists(select 1 from profiles where id=auth.uid() and role in ('PDG','Gérant')));
+-- Contrainte unique fournisseur: alter table suppliers add constraint suppliers_tel_unique unique(tel);

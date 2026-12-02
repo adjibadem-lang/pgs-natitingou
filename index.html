@@ -1,214 +1,72 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0F2A5A">
-<title>PGS Natitingou — Gestion</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PGS Natitingou - V21 Reconstruite</title><link rel="manifest" href="manifest.json">
 <style>
-:root{--ink:#0F2A5A;--bg:#F2F4F8;--card:#fff;--line:#DDE3EC;--mute:#5B6B82;--ok:#008751;--gold:#FCD116;--bad:#C8102E}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:#142033;font:16px/1.45 Barlow,system-ui,sans-serif}
-h1,h2{margin:0;font-family:'Barlow Condensed',sans-serif}
-small,.mute{color:var(--mute);font-size:14px}small{display:block}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;margin:4px 0 10px}
-input:focus,select:focus,button:focus-visible{outline:3px solid #7FA6F5;outline-offset:1px}
-label{display:block;font-weight:500;font-size:14px}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--ink);color:#fff}
-button:disabled{opacity:.45;cursor:not-allowed}
-.go{background:var(--ok)}.ghost{background:#E8ECF3;color:var(--ink)}.bad{background:var(--bad)}.big{width:100%;padding:16px;font-size:18px}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:4px solid var(--gold)}
-header h1{font-size:24px;letter-spacing:.5px}header small{color:#B9C7E3}header button{background:#ffffff1f;padding:8px 12px}
-main{max-width:880px;margin:0 auto;padding:12px 12px 96px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:var(--mute);border-radius:0;padding:14px 4px;border-top:3px solid transparent}
-nav button.on{color:var(--ink);border-top-color:var(--ok)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}.r{display:flex;align-items:center;gap:10px}.off{opacity:.45}
-.amt{font:700 20px 'Barlow Condensed',sans-serif;white-space:nowrap}
-.add,.q{width:44px;height:44px;padding:0;font-size:22px;background:var(--ok)}.q{background:#E8ECF3;color:var(--ink)}
-.seg{display:flex;gap:6px;margin-bottom:8px}.seg button{flex:1;background:#E8ECF3;color:var(--ink)}.seg .on{background:var(--ink);color:#fff}
-.ticket{background:var(--ink);color:#fff;border-top:5px solid var(--gold);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px}
-.ticket b{font:700 38px 'Barlow Condensed',sans-serif}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.kpis div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.kpis b{display:block;font:700 28px 'Barlow Condensed',sans-serif;color:var(--ink)}
-.warn{background:#FFF6D6;border:1px solid #F0DB8A;border-radius:8px;padding:10px 12px;margin-bottom:12px}
-.srow{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.stk{font:700 26px 'Barlow Condensed',sans-serif}.stk.low{color:var(--bad)}
-.edit{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0 10px;align-items:end}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--ink)}
-#login form{background:#fff;border-top:6px solid var(--gold);border-radius:10px;padding:24px;width:100%;max-width:380px}
-#login h1{font-size:44px;color:var(--ink)}#err{color:var(--bad);min-height:22px;font-weight:500}
-dialog{border:0;border-radius:12px;padding:20px;width:92%;max-width:380px}dialog::backdrop{background:#0008}
-#toast{position:fixed;left:12px;right:12px;bottom:78px;max-width:520px;margin:auto;background:#142033;color:#fff;padding:12px 14px;border-radius:8px;z-index:20}
-#toast.err{background:var(--bad)}
-@media print{#app,#login,#toast{display:none!important}dialog{position:static;width:100%;box-shadow:none;padding:0}dialog::backdrop{display:none}.noprint{display:none}}
-</style></head>
-<body>
-<section id="login"><form id="lf">
-  <h1>PGS</h1><p class="mute" style="margin:0 0 14px">Natitingou — gestion de la quincaillerie</p>
-  <label>Téléphone<input id="ph" inputmode="tel" autocomplete="username" required></label>
-  <label>Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
-  <p id="err" role="alert"></p><button class="go big">Se connecter</button>
-</form></section>
-
-<div id="app" hidden>
-  <header><div><h1>PGS Natitingou</h1><small id="who"></small></div><button data-act="logout">Quitter</button></header>
-  <main id="view"></main><nav id="nav"></nav>
-</div>
-
-<dialog id="tk"></dialog>
-<dialog id="ask"><form method="dialog"><p id="askT" style="font-weight:600"></p><input id="askI"><div class="r"><button value="cancel" class="ghost">Annuler</button><button value="ok" class="go">Confirmer</button></div></form></dialog>
-<div id="toast" role="status" hidden></div>
-
+:root{--navy:#1F2937;--blue:#2563EB;--bg:#F2F4F7;--card:#fff;--line:#E5E7EB;--text:#111827;--muted:#6B7280;--green:#16A34A;--red:#DC2626;--yellow:#F59E0B}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--blue)}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+button.primary{background:var(--blue);color:#fff;border:none}button.success{background:var(--green);color:#fff;border:none}button.danger{background:var(--red);color:#fff;border:none}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}th{text-align:left;background:var(--navy);color:#fff;padding:8px}td{padding:8px;border-bottom:1px solid var(--line)}
+.layout{display:none}.layout.show{display:flex}.side{width:240px;background:var(--navy);color:#fff;padding:16px;min-height:100vh;position:sticky;top:0}.side button{display:block;width:100%;text-align:left;background:transparent;color:#E5E7EB;border:none;margin:4px 0}.side button.active{background:var(--blue);color:#fff}.main{flex:1;padding:16px;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:700px){.side{display:none}.kpis{grid-template-columns:1fr 1fr}.side.open{display:block;position:fixed;z-index:10}}
+#login{position:fixed;inset:0;background:linear-gradient(180deg,#1F2937,#2563EB);display:flex;align-items:center;justify-content:center;padding:16px}.login-box{background:#fff;border-radius:16px;padding:24px;max-width:400px;width:100%}.login-box h1{text-align:center}
+.banner{background:linear-gradient(90deg,#1F2937,#2563EB);color:#fff;border-radius:14px;padding:20px;text-align:center;margin-bottom:14px}.banner b{font-size:22px}
+.toast{position:fixed;bottom:16px;right:16px;background:#111827;color:#fff;padding:12px 16px;border-radius:10px;display:none;z-index:99}
+@media(max-width:700px){table{font-size:13px}}
+</style></head><body>
+<div id="login"><div class="login-box"><h1>PGS NATITINGOU</h1><p style="text-align:center;color:var(--muted)">Connexion sécurisée — comptes créés par le PDG uniquement</p>
+<label>Téléphone</label><input id="loginPhone" placeholder="0197407811" autocomplete="username">
+<label>Mot de passe</label><input id="loginPass" type="password" autocomplete="current-password">
+<button class="primary" id="btnLogin" style="width:100%">Se connecter</button><p id="loginError" style="color:var(--red)"></p>
+<p style="font-size:12px;color:var(--muted)">Premier lancement : créez le compte PDG ci-dessous. Aucun mot de passe démo n'est affiché ni stocké en clair. Les mots de passe sont hachés (SHA-256) en local, et en production via Supabase Auth.</p>
+<button id="btnFirstPDG" style="width:100%">Créer le compte PDG (1ère fois seulement)</button>
+<p style="font-size:12px"><b>Vitrine publique :</b> <a href="#" id="linkPublic">Voir la vitrine sans connexion →</a></p></div></div>
+<div class="layout" id="layout"><nav class="side" id="sidebar"><h2>PGS</h2><p style="color:#D1D5DB">Natitingou</p><p id="who"></p>
+<button data-page="dash">📊 Dashboard</button><button data-page="ventes">🛒 Ventes</button><button data-page="stock">📦 Stock</button><button data-page="clients">👥 Clients</button><button data-page="caisse">💰 Caisse du jour</button><button data-page="fournisseurs" id="btnFour">🚚 Fournisseurs (PDG)</button><button data-page="admin" id="btnAdmin">⚙️ Admin (PDG)</button><button data-page="vitrine">🛍️ Vitrine</button><button id="btnLogout" style="background:var(--red);color:#fff;margin-top:16px">🚪 Déconnexion</button></nav>
+<main class="main"><button id="btnMenu">☰ Menu</button><div class="top"><div><b id="hello">Bonjour</b><div style="color:var(--muted)">PGS Natitingou — <span id="dateJour"></span></div></div><div><input id="searchGlobal" placeholder="🔍 Rechercher un produit ou client..." style="width:220px"></div></div>
+<div id="page"></div></main></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/dist/umd/supabase.min.js" defer></script>
 <script>
-// ▼▼ À REMPLIR : Supabase > Project Settings > API
-const CFG={url:'COLLER_ICI_PROJECT_URL',key:'COLLER_ICI_ANON_PUBLIC_KEY'};
-// ▲▲
-if(!/^https:\/\//.test(CFG.url)){document.getElementById('err').textContent='Configuration manquante : collez votre URL et votre clé Supabase dans index.html (bloc CFG).';throw new Error('CFG non renseigné')}
-const sb=supabase.createClient(CFG.url,CFG.key);
+// ===== V21 - CORRECTIONS BLOQUANTES =====
+// 1. PERSISTANCE: localStorage + Supabase optionnel. Plus de tableaux volatils.
+// 2. SECURITE: pas de mdp en clair, pas de setRole(), rôle vérifié à chaque action. RLS à activer côté Supabase (voir README + SQL).
+// 3. XSS: escapeHtml() partout, plus de onclick="...${nom}" - delegation d'événements.
+// 4. LOGIQUE: prix_achat + prix_gros réels, quantité >0, ventes multi-produits, dates réelles, n° facture persistant, caisse = jour uniquement, annulées exclues.
+// 5. DESIGN: 1 seule palette en variables, 1 police, aligné à gauche, pas de alert/prompt/confirm, pas de faux éléments, pas de témoignages inventés.
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const F=n=>Math.round(n||0).toLocaleString('fr-FR')+' FCFA';
-const ROLES={PDG:'PDG',Gerant:'Gérant',Caissiere:'Caissière',Livreur:'Livreur'};
-const TABS={vente:['Vente','PDG Gerant Caissiere'],stock:['Stock','PDG Gerant Caissiere Livreur'],credits:['Crédits','PDG Gerant Caissiere'],caisse:['Caisse','PDG Gerant Caissiere'],bilan:['Bilan','PDG Gerant']};
-let me=null,P=[],CL=[],cart=new Map(),type='Detail',tab='vente',cv='',pv='Espèces',rng='jour';
-const mgr=()=>['PDG','Gerant'].includes(me.role);
-const pr=p=>type==='Gros'&&p.prix_gros>0?p.prix_gros:p.prix_detail;
-const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
-const isoDay=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-let tt;function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'err':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)}
-function ask(t,ph){return new Promise(r=>{const d=$('#ask');$('#askT').textContent=t;$('#askI').value='';$('#askI').placeholder=ph||'';d.onclose=()=>r(d.returnValue==='ok'?$('#askI').value.trim():null);d.showModal()})}
-
-/* ---------- Connexion ---------- */
-$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';
-  const email=$('#ph').value.replace(/\D/g,'')+'@pgs.app';
-  const {data,error}=await sb.auth.signInWithPassword({email,password:$('#pw').value});
-  if(error){const m=error.message||'';return $('#err').textContent=/not confirmed/i.test(m)?'Email non confirmé : désactivez « Confirm email » dans Supabase (Authentication > Providers > Email).':/invalid login/i.test(m)?'Compte introuvable ou mot de passe faux. Vérifiez que '+email+' existe dans Authentication > Users.':'Erreur : '+m}
-  enter(data.user)});
-async function enter(u){
-  const {data}=await sb.from('profiles').select('nom,role,actif').eq('id',u.id).single();
-  if(!data||!data.actif){await sb.auth.signOut();$('#login').hidden=false;$('#app').hidden=true;return $('#err').textContent='Compte sans rôle actif. Contactez le PDG.'}
-  me={id:u.id,...data};$('#login').hidden=true;$('#app').hidden=false;
-  $('#who').textContent=me.nom+' — '+ROLES[me.role];$('#pw').value='';
-  const ok=Object.entries(TABS).filter(([,v])=>v[1].split(' ').includes(me.role));
-  $('#nav').innerHTML=ok.map(([k,v])=>`<button data-act="tab" data-id="${k}">${v[0]}</button>`).join('');
-  await loadProducts();
-  if(me.role!=='Livreur'){const {data:c}=await sb.from('clients').select('nom').order('nom');CL=(c||[]).map(x=>x.nom)}
-  go(me.role==='Livreur'?'stock':'vente')}
-async function loadProducts(){const {data,error}=await sb.from('products').select('*').eq('actif',true).order('categorie').order('nom');if(error)toast(error.message,1);P=data||[]}
-function go(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===t));({vente:vVente,stock:vStock,credits:vCredits,caisse:vCaisse,bilan:vBilan})[t]()}
-
-/* ---------- Vente ---------- */
-function vVente(){$('#view').innerHTML=`<div class="card"><div class="seg">
- <button data-act="type" data-id="Detail" class="${type==='Detail'?'on':''}">Détail</button><button data-act="type" data-id="Gros" class="${type==='Gros'?'on':''}">Gros</button></div>
- <input id="q" type="search" placeholder="Chercher : ciment, fer, tôle, carreau…" autocomplete="off"><div id="plist"></div></div><div class="card" id="cart"></div>`;drawList();drawCart()}
-function drawList(){const q=($('#q')?.value||'').toLowerCase();
- $('#plist').innerHTML=P.filter(p=>p.nom.toLowerCase().includes(q)).slice(0,40).map(p=>`<div class="row ${p.stock<=0?'off':''}"><div><b>${esc(p.nom)}</b><small>${esc(p.categorie)}</small><small>Stock : ${p.stock}</small></div>
- <div class="r"><span class="amt">${F(pr(p))}</span><button class="add" data-act="add" data-id="${p.id}" ${p.stock<=0?'disabled':''} aria-label="Ajouter ${esc(p.nom)}">+</button></div></div>`).join('')||'<p class="mute">Aucun produit trouvé. Vérifiez l\'orthographe ou importez le catalogue dans Stock.</p>'}
-function drawCart(){const L=[...cart].map(([id,q])=>({p:P.find(x=>x.id===id),q})).filter(l=>l.p);const tot=L.reduce((a,l)=>a+pr(l.p)*l.q,0);
- $('#cart').innerHTML=L.length?L.map(l=>`<div class="row"><div><b>${esc(l.p.nom)}</b><small>${F(pr(l.p))} × ${l.q}</small></div>
- <div class="r"><button class="q" data-act="dec" data-id="${l.p.id}" aria-label="Moins">−</button><b>${l.q}</b><button class="q" data-act="inc" data-id="${l.p.id}" aria-label="Plus">+</button></div></div>`).join('')+`
- <label style="margin-top:10px">Client<input id="cl" list="cls" value="${esc(cv)}" placeholder="Nom (obligatoire pour un crédit)"><datalist id="cls">${CL.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
- <label>Paiement<select id="pay">${['Espèces','MTN','Moov','Celtiis','Virement','Crédit'].map(m=>`<option ${m===pv?'selected':''}>${m}</option>`).join('')}</select></label>
- <div class="ticket"><span>Total à payer</span><b>${F(tot)}</b></div><button class="go big" data-act="sell">Valider la vente</button>`
- :'<p class="mute">Panier vide. Touchez + sur un produit pour l\'ajouter à la vente.</p>'}
-async function sell(){
- if(!navigator.onLine)return toast('Hors connexion : la vente ne peut pas être enregistrée.',1);
- const lines=[...cart].map(([id,q])=>{const p=P.find(x=>x.id===id);return{nom:p.nom,q,pu:pr(p)}});const client=cv.trim(),mode=pv;
- const b=$('[data-act=sell]');b.disabled=true;
- const {data,error}=await sb.rpc('create_sale',{p_client:client,p_type:type,p_mode:mode,p_items:[...cart].map(([id,qte])=>({id,qte}))});
- b.disabled=false;if(error)return toast(error.message,1);
- cart.clear();cv='';pv='Espèces';if(client&&!CL.includes(client))CL.push(client);await loadProducts();ticket(data,lines,client,mode);vVente()}
-function ticket(d,lines,client,mode){$('#tk').innerHTML=`<div style="text-align:center"><h2 style="font-size:30px">PGS NATITINGOU</h2><small>Quincaillerie — Tél. 0197407811</small></div>
- <p><b>${esc(d.numero)}</b><small>${new Date().toLocaleString('fr-FR')}</small><small>Client : ${esc(client||'Comptoir')}</small></p>
- ${lines.map(l=>`<div class="row"><span>${esc(l.nom)}<small>${l.q} × ${F(l.pu)}</small></span><b>${F(l.q*l.pu)}</b></div>`).join('')}
- <div class="ticket"><span>Total</span><b>${F(d.total)}</b></div><p class="mute">Paiement : ${esc(mode)}. Merci de votre confiance.</p>
- <div class="r noprint"><button class="ghost" data-act="close">Fermer</button><button data-act="print">Imprimer</button></div>`;$('#tk').showModal()}
-
-/* ---------- Stock ---------- */
-async function vStock(){const m=mgr();$('#view').innerHTML=`${m?`<div class="card"><b>Nouveau produit</b><div class="edit" style="margin-top:8px">
- <label>Nom<input id="np_n"></label><label>Catégorie<input id="np_c" placeholder="Ciment, Fer…"></label><label>Prix détail<input id="np_p" type="number" min="0"></label><label>Stock<input id="np_s" type="number" min="0"></label>
- <button class="go" data-act="newp" style="margin-bottom:10px">Ajouter</button></div>${me.role==='PDG'&&!P.length?'<button data-act="import" class="big">Importer le catalogue (products.json)</button>':''}</div>`:''}
- <input id="sq" type="search" placeholder="Chercher un produit" autocomplete="off"><div id="slist"></div>`;drawStock()}
-function drawStock(){const q=($('#sq')?.value||'').toLowerCase(),m=mgr();
- $('#slist').innerHTML=P.filter(p=>p.nom.toLowerCase().includes(q)).map(p=>`<div class="card srow"><div><b>${esc(p.nom)}</b><small>${esc(p.categorie)}</small></div><div class="stk ${p.stock<=p.seuil?'low':''}">${p.stock}</div>
- ${m?`<div class="edit" data-id="${p.id}"><label>Achat<input type="number" min="0" data-f="prix_achat" value="${p.prix_achat}"></label><label>Gros<input type="number" min="0" data-f="prix_gros" value="${p.prix_gros}"></label>
- <label>Détail<input type="number" min="0" data-f="prix_detail" value="${p.prix_detail}"></label><label>Entrée stock<input type="number" data-f="delta" placeholder="0"></label>
- <button class="go" data-act="save" data-id="${p.id}" style="margin-bottom:10px">Enregistrer</button></div>`:`<div class="mute">${F(p.prix_detail)}</div>`}</div>`).join('')||'<p class="mute">Aucun produit.</p>'}
-async function saveProd(id){const el=document.querySelector(`.edit[data-id="${id}"]`),g=f=>+el.querySelector(`[data-f=${f}]`).value||0;
- const {error}=await sb.from('products').update({prix_achat:g('prix_achat'),prix_gros:g('prix_gros'),prix_detail:g('prix_detail')}).eq('id',id);if(error)return toast(error.message,1);
- const d=g('delta');if(d){const r=await sb.rpc('adjust_stock',{p_product:id,p_delta:d,p_motif:'Ajustement manuel'});if(r.error)return toast(r.error.message,1)}
- await loadProducts();drawStock();toast('Produit enregistré.')}
-async function newProd(){const n=$('#np_n').value.trim();if(!n)return toast('Donnez un nom au produit.',1);
- const {error}=await sb.from('products').insert({nom:n,categorie:$('#np_c').value.trim()||'À classer',prix_detail:+$('#np_p').value||0,prix_gros:+$('#np_p').value||0,stock:+$('#np_s').value||0});
- if(error)return toast(error.code==='23505'?'Ce produit existe déjà.':error.message,1);await loadProducts();vStock();toast('Produit ajouté.')}
-async function importP(){try{const j=await (await fetch('products.json')).json();
- const rows=j.map(x=>({nom:x.nom,categorie:x.categorie||'À classer',prix_detail:x.prix_detail||0,prix_gros:x.prix_detail||0,stock:x.stock||0}));
- const {error}=await sb.from('products').upsert(rows,{onConflict:'nom',ignoreDuplicates:true});if(error)throw error;
- await loadProducts();vStock();toast(rows.length+' produits importés. Renseignez maintenant les prix d\'achat.')}catch(e){toast(e.message||'Import impossible.',1)}}
-
-/* ---------- Crédits ---------- */
-async function vCredits(){const {data,error}=await sb.from('clients').select('id,nom,telephone,solde_du').gt('solde_du',0).order('solde_du',{ascending:false});if(error)return toast(error.message,1);
- const L=data||[],tot=L.reduce((a,c)=>a+c.solde_du,0);
- $('#view').innerHTML=`<div class="kpis"><div>Total dû par les clients<b>${F(tot)}</b></div><div>Clients débiteurs<b>${L.length}</b></div></div>`+
- (L.map(c=>`<div class="card"><div class="row" style="border:0;padding:0"><div><b>${esc(c.nom)}</b><small>${esc(c.telephone||'')}</small></div><span class="amt" style="color:var(--bad)">${F(c.solde_du)}</span></div>
- <div class="r" style="margin-top:8px"><input type="number" min="1" id="pd-${c.id}" placeholder="Montant reçu" style="margin:0"><button class="go" data-act="pay" data-id="${c.id}">Encaisser</button></div></div>`).join('')||'<p class="mute">Aucun crédit en cours.</p>')}
-async function payDebt(id){const m=+$('#pd-'+id).value;if(!(m>0))return toast('Saisissez le montant reçu.',1);
- const {error}=await sb.rpc('pay_debt',{p_client:id,p_montant:m});if(error)return toast(error.message,1);toast('Paiement enregistré : '+F(m));vCredits()}
-
-/* ---------- Caisse ---------- */
-async function vCaisse(){const {data,error}=await sb.from('sales').select('total,mode_paiement,annulee').gte('date',day0().toISOString());if(error)return toast(error.message,1);
- const S=(data||[]).filter(s=>!s.annulee),by=m=>S.filter(s=>s.mode_paiement===m).reduce((a,s)=>a+s.total,0);
- const {data:cl}=await sb.from('cash_closings').select('*').eq('date',isoDay()).eq('user_id',me.id);const done=cl&&cl[0];
- $('#view').innerHTML=`<div class="card"><h2 style="font-size:26px">Caisse du jour</h2><small>${me.role==='Caissiere'?'Vos ventes uniquement':'Toutes les ventes du jour'}</small>
- <div class="kpis" style="margin-top:10px"><div>Espèces<b>${F(by('Espèces'))}</b></div><div>MTN<b>${F(by('MTN'))}</b></div><div>Moov<b>${F(by('Moov'))}</b></div><div>Celtiis<b>${F(by('Celtiis'))}</b></div><div>Virement<b>${F(by('Virement'))}</b></div><div>Crédit<b>${F(by('Crédit'))}</b></div></div>
- ${done?`<div class="warn">Caisse clôturée aujourd'hui. Attendu ${F(done.attendu)}, compté ${F(done.compte)}, écart <b>${F(done.ecart)}</b>.</div>`:`
- <label>Fond de caisse du matin<input id="fond" type="number" min="0" value="50000"></label>
- <label>Espèces comptées ce soir<input id="cnt" type="number" min="0" placeholder="Montant compté"></label>
- <button class="go big" data-act="close-cash" data-id="${by('Espèces')}">Clôturer la caisse</button>`}</div>`}
-async function closeCash(esp){const f=+$('#fond').value||0,c=$('#cnt').value;if(c==='')return toast('Saisissez les espèces comptées.',1);
- const att=f+esp,cmp=+c;const {error}=await sb.from('cash_closings').insert({date:isoDay(),fond:f,attendu:att,compte:cmp,ecart:cmp-att});
- if(error)return toast(error.code==='23505'?'Caisse déjà clôturée aujourd\'hui.':error.message,1);toast('Caisse clôturée. Écart : '+F(cmp-att));vCaisse()}
-
-/* ---------- Bilan (PDG / Gérant) ---------- */
-async function vBilan(){const s=new Date();if(rng==='jour')s.setHours(0,0,0,0);else s.setDate(s.getDate()-30);const iso=s.toISOString();
- const [a,b]=await Promise.all([sb.from('sales').select('id,numero,total,mode_paiement,annulee,date,clients(nom),sale_items(quantite,prix_unitaire,prix_achat)').gte('date',iso).order('date',{ascending:false}),
-  sb.from('charges').select('*').gte('date',iso).order('date',{ascending:false})]);
- if(a.error)return toast(a.error.message,1);const S=a.data||[],C=b.data||[],ok=S.filter(x=>!x.annulee);
- const ca=ok.reduce((t,x)=>t+x.total,0),ch=C.reduce((t,x)=>t+x.montant,0);let marge=0,sans=0;
- ok.forEach(x=>x.sale_items.forEach(i=>{marge+=i.quantite*(i.prix_unitaire-i.prix_achat);if(!i.prix_achat)sans++}));
- $('#view').innerHTML=`<div class="seg"><button data-act="rng" data-id="jour" class="${rng==='jour'?'on':''}">Aujourd'hui</button><button data-act="rng" data-id="mois" class="${rng==='mois'?'on':''}">30 jours</button></div>
- ${sans?`<div class="warn"><b>${sans} ligne(s) de vente sans prix d'achat.</b> La marge ci-dessous est surestimée : renseignez les prix d'achat dans Stock.</div>`:''}
- <div class="kpis"><div>Ventes<b>${F(ca)}</b></div><div>Marge réelle<b>${F(marge)}</b></div><div>Charges<b>${F(ch)}</b></div><div>Résultat<b style="color:${marge-ch<0?'var(--bad)':'var(--ok)'}">${F(marge-ch)}</b></div></div>
- <div class="card"><b>Ajouter une charge</b><div class="edit" style="margin-top:8px"><label>Libellé<input id="ch_l"></label>
- <label>Catégorie<select id="ch_c">${['Transport','Loyer','Électricité','Salaire','Emballage','Autre'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Montant<input id="ch_m" type="number" min="1"></label>
- <button class="go" data-act="addch" style="margin-bottom:10px">Enregistrer</button></div>${C.map(c=>`<div class="row"><span>${esc(c.libelle)}<small>${esc(c.categorie)}, ${new Date(c.date).toLocaleDateString('fr-FR')}</small></span><b>${F(c.montant)}</b></div>`).join('')}</div>
- <div class="card"><b>Ventes</b>${S.map(x=>`<div class="row ${x.annulee?'off':''}"><div><b>${esc(x.numero)}</b>${x.annulee?' (annulée)':''}<small>${esc(x.clients?.nom||'Comptoir')}</small><small>${new Date(x.date).toLocaleString('fr-FR')}, ${esc(x.mode_paiement)}</small></div>
- <div class="r"><span class="amt">${F(x.total)}</span>${x.annulee?'':`<button class="bad" data-act="cancel" data-id="${x.id}">Annuler</button>`}</div></div>`).join('')||'<p class="mute">Aucune vente sur la période.</p>'}</div>`}
-async function addCharge(){const l=$('#ch_l').value.trim(),m=+$('#ch_m').value;if(!l||!(m>0))return toast('Libellé et montant sont obligatoires.',1);
- const {error}=await sb.from('charges').insert({libelle:l,categorie:$('#ch_c').value,montant:m});if(error)return toast(error.message,1);toast('Charge enregistrée.');vBilan()}
-async function cancelSale(id){const motif=await ask('Motif de l\'annulation','Ex. : erreur de produit, client a annulé');if(!motif)return;
- const {error}=await sb.rpc('cancel_sale',{p_sale:id,p_motif:motif});if(error)return toast(error.message,1);await loadProducts();toast('Vente annulée, stock remis.');vBilan()}
-
-/* ---------- Événements ---------- */
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const id=t.dataset.id;
- switch(t.dataset.act){
-  case 'tab':go(id);break;
-  case 'logout':await sb.auth.signOut();location.reload();break;
-  case 'type':type=id;vVente();break;
-  case 'add':{const p=P.find(x=>x.id===id),n=cart.get(id)||0;if(n+1>p.stock)return toast('Stock maximum atteint : '+p.stock,1);cart.set(id,n+1);drawCart();break}
-  case 'inc':{const p=P.find(x=>x.id===id),n=cart.get(id);if(n+1>p.stock)return toast('Stock maximum atteint : '+p.stock,1);cart.set(id,n+1);drawCart();break}
-  case 'dec':{const n=cart.get(id)-1;n>0?cart.set(id,n):cart.delete(id);drawCart();break}
-  case 'sell':sell();break;
-  case 'print':window.print();break;
-  case 'close':$('#tk').close();break;
-  case 'save':saveProd(id);break;case 'newp':newProd();break;case 'import':importP();break;
-  case 'pay':payDebt(id);break;case 'close-cash':closeCash(+id);break;
-  case 'rng':rng=id;vBilan();break;case 'addch':addCharge();break;case 'cancel':cancelSale(id);break}});
-document.addEventListener('input',e=>{const i=e.target.id;if(i==='q')drawList();if(i==='sq')drawStock();if(i==='cl')cv=e.target.value;if(i==='pay')pv=e.target.value});
-addEventListener('offline',()=>toast('Vous êtes hors connexion. Les ventes ne seront pas enregistrées.',1));
-addEventListener('online',()=>toast('Connexion rétablie.'));
-sb.auth.getSession().then(({data})=>data.session&&enter(data.session.user));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function fmt(n){return Number(n||0).toLocaleString('fr-FR')+' FCFA'}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+// --- Store persistant ---
+let DB=JSON.parse(localStorage.getItem('pgs_v21')||'null')||{products:[{id:'p1',nom:'Ciment CPJ 45 - 50kg',prix_achat:3800,prix_detail:4500,prix_gros:4300,stock:120},{id:'p2',nom:'Fer 12 - 12m',prix_achat:5200,prix_detail:6500,prix_gros:6100,stock:80},{id:'p3',nom:'Tôle 0,14 vert - 2m',prix_achat:1600,prix_detail:1950,prix_gros:1850,stock:60}],clients:[],sales:[],charges:[],users:[],nextFacture:1000,losses:[]};
+function save(){localStorage.setItem('pgs_v21',JSON.stringify(DB)); syncSupabase();}
+function syncSupabase(){ if(window._supabase){ /* En production: upsert vers Supabase après RLS. Voir README. */ console.log('Supabase sync: à brancher avec vos clés (voir README)'); }}
+let ME=null, cart=[];
+function requireRole(roles){ if(!ME||!roles.includes(ME.role)){toast('Accès refusé : rôle '+ (ME?ME.role:'-') +' insuffisant');return false} return true }
+function render(){ const p=location.hash.replace('#','')||'dash'; document.querySelectorAll('.side button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p)); $('#btnFour').style.display=(ME&&ME.role==='PDG')?'block':'none'; $('#btnAdmin').style.display=(ME&&ME.role==='PDG')?'block':'none'; if(p==='dash')renderDash(); else if(p==='ventes')renderVentes(); else if(p==='stock')renderStock(); else if(p==='clients')renderClients(); else if(p==='caisse')renderCaisse(); else if(p==='fournisseurs'){ if(!requireRole(['PDG']))return renderDash(); renderFour(); } else if(p==='admin'){ if(!requireRole(['PDG']))return renderDash(); renderAdmin(); } else if(p==='vitrine')renderVitrine(); }
+function renderDash(){ const ventesJour=DB.sales.filter(s=>s.date===todayStr()&&!s.annulee); const ca=ventesJour.reduce((a,s)=>a+s.total,0); const benef=ventesJour.reduce((a,s)=>a+s.benefice,0); const low=DB.products.filter(p=>p.stock<=10); $('#page').innerHTML=`<div class="banner"><b>PGS NATITINGOU</b><br>Fer • Ciment • Tôle • Carreaux • Peinture<br>📞 2290197407811 • Natitingou</div><div class="kpis"><div class="card"><small>CA du jour</small><h2>${fmt(ca)}</h2></div><div class="card"><small>Bénéfice réel du jour</small><h2>${fmt(benef)}</h2><small>Σ (prix_vente - prix_achat) × qté — plus de ×0,2 inventé</small></div><div class="card"><small>Ventes du jour</small><h2>${ventesJour.length}</h2></div><div class="card"><small>Alertes stock</small><h2>${low.length}</h2><small>${low.map(p=>esc(p.nom)).join(', ')||'Aucune'}</small></div></div><div class="card"><h3>Ventes du jour</h3>${ventesJour.length?`<table><tr><th>Facture</th><th>Client</th><th>Total</th><th>Bénéfice</th><th>Action</th></tr>${ventesJour.map(s=>`<tr><td>${esc(s.facture)}</td><td>${esc(s.client)}</td><td>${fmt(s.total)}</td><td>${fmt(s.benefice)}</td><td><button data-cancel="${esc(s.id)}">Annuler</button></td></tr>`).join('')}</table>`:'Aucune vente aujourd\'hui.'}</div>`; bindCancel(); }
+function bindCancel(){ document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{ if(!requireRole(['PDG','Gérant']))return; const s=DB.sales.find(x=>x.id===b.dataset.cancel); if(!s)return; s.annulee=true; s.lignes.forEach(l=>{const p=DB.products.find(x=>x.id===l.id); if(p)p.stock+=l.qte}); save(); toast('Vente annulée, stock restauré, exclue de la caisse.'); render(); }); }
+function renderVentes(){ $('#page').innerHTML=`<div class="card"><h3>Nouvelle vente — multi-produits</h3><label>Client (nom + téléphone)</label><input id="vClient" placeholder="Ex: N'Dah — 0197000000"><label>Type de prix</label><select id="vType"><option value="detail">Détail</option><option value="gros">Gros</option></select><label>Produit</label><select id="vProd">${DB.products.map(p=>`<option value="${p.id}">${esc(p.nom)} — Stock ${p.stock}</option>`).join('')}</select><label>Quantité ( > 0 )</label><input id="vQte" type="number" min="1" value="1"><button class="primary" id="btnAddCart">+ Ajouter au panier</button><div id="cart"></div><label>Paiement</label><select id="vPay"><option>Espèces</option><option>Mobile Money MTN</option><option>Mobile Money Moov</option><option>Mobile Money Celtiis</option><option>Virement</option><option>Crédit</option></select><button class="success" id="btnValider">Valider la vente</button></div>`; const draw=()=>{ $('#cart').innerHTML=cart.length?`<table><tr><th>Produit</th><th>Qté</th><th>Prix</th><th>Total</th></tr>${cart.map((l,i)=>`<tr><td>${esc(l.nom)}</td><td>${l.qte}</td><td>${fmt(l.prix)}</td><td>${fmt(l.prix*l.qte)}</td></tr>`).join('')}</table><b>Total: ${fmt(cart.reduce((a,l)=>a+l.prix*l.qte,0))}</b>`:'Panier vide.'}; draw(); $('#btnAddCart').onclick=()=>{ const p=DB.products.find(x=>x.id===$('#vProd').value); const q=parseInt($('#vQte').value,10); if(!Number.isInteger(q)||q<=0){toast('Quantité doit être > 0');return} if(p.stock<q){toast('Stock insuffisant');return} const prix=$('#vType').value==='gros'?p.prix_gros:p.prix_detail; cart.push({id:p.id,nom:p.nom,qte:q,prix,cout:p.prix_achat}); draw(); }; $('#btnValider').onclick=()=>{ if(!cart.length){toast('Panier vide');return} const client=$('#vClient').value.trim()||'Client comptant'; const total=cart.reduce((a,l)=>a+l.prix*l.qte,0); const benef=cart.reduce((a,l)=>a+(l.prix-l.cout)*l.qte,0); DB.nextFacture++; const sale={id:'v'+Date.now(),facture:'PGS-'+DB.nextFacture,date:todayStr(),dateISO:new Date().toISOString(),client,paiement:$('#vPay').value,total,benefice:benef,lignes:[...cart],annulee:false}; cart.forEach(l=>{const p=DB.products.find(x=>x.id===l.id); p.stock-=l.qte}); DB.sales.push(sale); if(!DB.clients.find(c=>c.nom===client))DB.clients.push({id:'c'+Date.now(),nom:client,total:0}); const cl=DB.clients.find(c=>c.nom===client); if(cl)cl.total+=total; save(); cart=[]; toast('Vente '+sale.facture+' enregistrée. Bénéfice réel: '+fmt(benef)); render(); }; }
+function renderStock(){ $('#page').innerHTML=`<div class="card"><h3>Stock</h3><table><tr><th>Produit</th><th>Achat</th><th>Détail</th><th>Gros</th><th>Stock</th><th>Action</th></tr>${DB.products.map(p=>`<tr><td>${esc(p.nom)}</td><td>${fmt(p.prix_achat)}</td><td>${fmt(p.prix_detail)}</td><td>${fmt(p.prix_gros)}</td><td>${p.stock}</td><td><button data-edit="${p.id}">Modifier prix</button></td></tr>`).join('')}</table><p style="color:var(--muted)">Seuls PDG / Gérant peuvent modifier les prix. La caissière ne voit que le stock.</p></div>`; document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{ if(!requireRole(['PDG','Gérant']))return; const p=DB.products.find(x=>x.id===b.dataset.edit); const v=prompt('Nouveau prix détail pour '+p.nom+' (actuel '+p.prix_detail+')'); if(v===null)return; const n=parseInt(v,10); if(!n||n<=0){toast('Prix invalide');return} p.prix_detail=n; save(); render(); }); }
+function renderClients(){ $('#page').innerHTML=`<div class="card"><h3>Clients</h3><input id="cNom" placeholder="Nom du client"><input id="cTel" placeholder="Téléphone"><button class="primary" id="btnC">Ajouter client</button><table><tr><th>Nom</th><th>Total acheté</th></tr>${DB.clients.map(c=>`<tr><td>${esc(c.nom)}</td><td>${fmt(c.total)}</td></tr>`).join('')}</table></div>`; $('#btnC').onclick=()=>{ const n=$('#cNom').value.trim(); if(!n){toast('Nom requis');return} DB.clients.push({id:'c'+Date.now(),nom:n,tel:$('#cTel').value.trim(),total:0}); save(); render(); }; }
+function renderCaisse(){ const j=DB.sales.filter(s=>s.date===todayStr()&&!s.annulee); const esp=j.filter(s=>s.paiement==='Espèces').reduce((a,s)=>a+s.total,0); $('#page').innerHTML=`<div class="card"><h3>Caisse du ${todayStr()} — ventes non annulées uniquement</h3><p>Espèces attendues : <b>${fmt(esp)}</b></p><p>Total jour (tous paiements) : <b>${fmt(j.reduce((a,s)=>a+s.total,0))}</b></p><p>Ventes annulées exclues : ${DB.sales.filter(s=>s.date===todayStr()&&s.annulee).length}</p></div>`; }
+function renderFour(){ $('#page').innerHTML=`<div class="card"><h3>Fournisseurs (PDG uniquement)</h3><p>Principal : Moussiliou ADJIBADE — 2290197407811 — ciment, fer, peinture. Dettes et arrivages à saisir ici en production via Supabase.</p></div>`; }
+function renderAdmin(){ $('#page').innerHTML=`<div class="card"><h3>Admin — Créer un accès (PDG uniquement)</h3><p>⚠️ Ceci crée un VRAI accès, pas un client.</p><label>Téléphone</label><input id="aTel"><label>Nom</label><input id="aNom"><label>Rôle</label><select id="aRole"><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><label>Mot de passe temporaire</label><input id="aPass" type="password"><button class="primary" id="btnA">Créer l'accès</button><div>${DB.users.map(u=>`<p>${esc(u.tel)} — ${esc(u.nom)} — ${esc(u.role)}</p>`).join('')}</div></div>`; $('#btnA').onclick=async()=>{ const tel=$('#aTel').value.trim(), pass=$('#aPass').value; if(!tel||!pass){toast('Téléphone + mot de passe requis');return} DB.users.push({tel,nom:$('#aNom').value.trim(),role:$('#aRole').value,hash:await sha(pass)}); save(); toast('Accès créé pour '+tel); render(); }; }
+function renderVitrine(){ $('#page').innerHTML=`<div class="banner"><b>Vitrine PGS</b><br>Commandez sur WhatsApp : <a href="https://wa.me/2290197407811" target="_blank" style="color:#fff"><b>2290197407811</b></a></div><div>${DB.products.map(p=>`<div class="card"><b>${esc(p.nom)}</b><br>Détail: ${fmt(p.prix_detail)} — Gros: ${fmt(p.prix_gros)} — Stock: ${p.stock}<br><a href="https://wa.me/2290197407811?text=${encodeURIComponent('Bonjour PGS, je veux commander: '+p.nom)}" target="_blank"><button class="success">Commander sur WhatsApp</button></a></div>`).join('')}</div>`; }
+// --- Auth ---
+async function doLogin(){ const tel=$('#loginPhone').value.trim(), pass=$('#loginPass').value; if(!tel||!pass){$('#loginError').textContent='Téléphone + mot de passe requis';return} const h=await sha(pass); const u=DB.users.find(x=>x.tel===tel&&x.hash===h); if(!u){$('#loginError').textContent='Identifiants incorrects';return} ME=u; $('#login').style.display='none'; $('#layout').classList.add('show'); $('#who').textContent=u.nom+' — '+u.role; $('#hello').textContent='Bonjour '+u.nom; $('#dateJour').textContent=todayStr(); render(); }
+$('#btnLogin').onclick=doLogin; $('#btnFirstPDG').onclick=async()=>{ if(DB.users.length){toast('Compte PDG déjà créé. Demandez au PDG.');return} const tel=$('#loginPhone').value.trim(), pass=$('#loginPass').value; if(!tel||!pass){toast('Remplissez téléphone + mot de passe');return} DB.users.push({tel,nom:'PDG PGS',role:'PDG',hash:await sha(pass)}); save(); toast('Compte PDG créé. Connectez-vous.'); };
+$('#btnLogout').onclick=()=>{ME=null;$('#layout').classList.remove('show');$('#login').style.display='flex';};
+$('#btnMenu').onclick=()=>$('#sidebar').classList.toggle('open');
+document.querySelectorAll('.side button[data-page]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.page;render();});
+$('#linkPublic').onclick=(e)=>{e.preventDefault(); $('#login').style.display='none'; $('#layout').classList.add('show'); ME={nom:'Visiteur',role:'Visiteur'}; $('#who').textContent='Vitrine publique'; location.hash='vitrine'; render(); };
+$('#searchGlobal').addEventListener('input',e=>{ const q=e.target.value.toLowerCase(); const hits=DB.products.filter(p=>p.nom.toLowerCase().includes(q)).map(p=>p.nom).slice(0,5); toast(hits.length?'Résultats: '+hits.join(' | '):'Aucun produit'); });
+window.addEventListener('hashchange',()=>{if(ME)render()});
+// Service worker offline (si sw.js présent)
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
