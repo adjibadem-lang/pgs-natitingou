@@ -215,7 +215,7 @@ input:focus,select:focus{border-color:#2563EB !important;box-shadow:0 0 0 2px rg
 <label style="font-size:13px;text-align:left;display:block">Téléphone</label><input id="loginPhone" placeholder="Ex : 0197407811" value="0197407811">
 <label style="font-size:13px;text-align:left;display:block">Mot de passe</label><input id="loginPass" type="password" placeholder="Mot de passe" value="pgs123">
 <label style="font-size:13px;text-align:left;display:block">Rôle</label><select id="loginRole"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select>
-<button class="primary" onclick="doLogin()" style="width:100%;margin-top:10px">🔐 Se connecter</button>
+<button type="button" id="btnLoginFix" class="primary" onclick="doLogin()" style="width:100%;margin-top:10px">🔐 Se connecter</button>
 <p id="loginError" style="color:#DC2626;font-size:13px"></p>
 <div class="hint"><b>Comptes démo pour tester :</b><br>📱 PDG : 0197407811 / <b>pgs123</b><br>📱 Gérant : 0197000001 / <b>gerant123</b><br>📱 Caissière : 0197000002 / <b>caisse123</b><br>📱 Livreur : 0197000003 / <b>livreur123</b><br><br><small>En version finale, le PDG créera les vrais comptes dans Administration. Pour changer le mot de passe, demande au PDG.</small></div>
 <p style="font-size:12px;color:#6B7280">🔒 Seul le personnel PGS peut se connecter. Les clients utilisent la Vitrine via WhatsApp. <button onclick="showPublicVitrine()" style="margin-top:8px">Voir la vitrine publique sans connexion →</button></p>
@@ -379,8 +379,26 @@ const _origLoadV = load;
 load = async function(){ await _origLoadV(); renderVitrine(); };
 
 const USERS={'0197407811':{pass:'pgs123',role:'PDG',nom:'PDG PGS'},'0197000001':{pass:'gerant123',role:'Gérant',nom:'Gérant'},'0197000002':{pass:'caisse123',role:'Caissière',nom:'Caissière'},'0197000003':{pass:'livreur123',role:'Livreur',nom:'Livreur'}};
-function doLogin(){ const phone=document.getElementById('loginPhone').value.trim(); const pass=document.getElementById('loginPass').value; const roleSel=document.getElementById('loginRole').value; const u=USERS[phone]; if(!u || u.pass!==pass){ document.getElementById('loginError').textContent='❌ Téléphone ou mot de passe incorrect. Vérifie les comptes démo ci-dessous.'; return; } if(u.role!==roleSel){ document.getElementById('loginError').textContent='⚠️ Ce téléphone est pour le rôle '+u.role+', pas '+roleSel+'. Choisis '+u.role+'.'; return; } document.getElementById('loginPage').style.display='none'; ROLE=u.role; document.getElementById('role').value=u.role; document.getElementById('roleLabel').textContent=u.nom+' ('+u.role+')'; document.getElementById('loginError').textContent=''; toastMsg('Bienvenue '+u.nom+' - PGS Natitingou'); show('dash'); }
+function doLogin(){ try{
+  var phoneEl=document.getElementById('loginPhone'), passEl=document.getElementById('loginPass'), roleEl=document.getElementById('loginRole'), errEl=document.getElementById('loginError');
+  var phone=phoneEl?phoneEl.value.trim():'', pass=passEl?passEl.value:'', roleSel=roleEl?roleEl.value:'PDG';
+  if(!phone||!pass){ if(errEl) errEl.textContent='Remplis telephone + mot de passe'; toastMsg('Remplis telephone + mot de passe'); return; }
+  var store={}; try{ store=JSON.parse(localStorage.getItem('pgs_users')||'{}'); }catch(e){}
+  var u=null;
+  if(store[phone]){ u={nom:store[phone].nom, role:store[phone].role, pass:store[phone].pass}; }
+  else if(typeof USERS!=='undefined' && USERS[phone]){ u=USERS[phone]; }
+  if(!u || u.pass!==pass){ if(errEl) errEl.textContent='Telephone ou mot de passe incorrect. Essaie : 0197407811 / pgs123 avec role PDG'; toastMsg('Identifiants incorrects'); return; }
+  if(u.role!==roleSel){ if(errEl) errEl.textContent='Ce telephone est pour le role '+u.role+', pas '+roleSel+'. Choisis '+u.role+'.'; return; }
+  var lp=document.getElementById('loginPage'); if(lp) lp.style.display='none';
+  ROLE=u.role;
+  var roleInput=document.getElementById('role'); if(roleInput) roleInput.value=u.role;
+  var roleLabel=document.getElementById('roleLabel'); if(roleLabel) roleLabel.textContent=u.nom+' ('+u.role+')';
+  if(errEl) errEl.textContent='';
+  toastMsg('Bienvenue '+u.nom);
+  if(typeof show==='function') show('dash'); else if(typeof render==='function') render();
+ }catch(e){ console.error(e); var errEl2=document.getElementById('loginError'); if(errEl2) errEl2.textContent='Erreur connexion : '+e.message; toastMsg('Erreur : '+e.message); }
+}
 function logout(){ document.getElementById('loginPage').style.display='flex'; document.getElementById('loginPass').value=''; }
 // Add logout button in sidebar after role changer
-load();
+try{ load(); }catch(e){ var el=document.getElementById('loginError'); if(el) el.textContent='Erreur chargement: '+e.message; }
 </script></body></html>
