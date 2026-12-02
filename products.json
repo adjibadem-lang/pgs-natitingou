@@ -547,5 +547,194 @@
     "id": "p61",
     "prix_achat": 15990,
     "prix_gros": 17940
+  },
+  {
+    "nom": "CONTRE PLAQUET",
+    "categorie": "Bois et Panneaux",
+    "prix_detail": 5400,
+    "stock": 0,
+    "id": "p1061",
+    "prix_achat": 4428,
+    "prix_gros": 5400
+  },
+  {
+    "nom": "Pointe acier de 6 gros",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1062",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Pointe acier de 6 mince",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1063",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Pointe acier de 8 gros",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1064",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Pointe acier de 8 mince",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1065",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Tôle Blanc de 10 Epais",
+    "categorie": "Tôles",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1066",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Tole back alu",
+    "categorie": "Tôles",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1067",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Tole 0,20",
+    "categorie": "Tôles",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1068",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Fil de fer recuit",
+    "categorie": "Fer et Fil",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1069",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Fil de fer galvanisé de 2200",
+    "categorie": "Fer et Fil",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1070",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Fer cornière de 30 PEP",
+    "categorie": "Fer et Fil",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1071",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Fer cornière de 35 PEP",
+    "categorie": "Fer et Fil",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1072",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Tube orange",
+    "categorie": "Plomberie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1073",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Fil galvanisé de 2500",
+    "categorie": "Fer et Fil",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1074",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Interrupteur double",
+    "categorie": "Électricité",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1075",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Spot (Spooted)",
+    "categorie": "Électricité",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1076",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "CHEVILLE DE 8",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1077",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Dismatique scotch",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1078",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Babele de securité",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1079",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Dismatique Legrand",
+    "categorie": "Électricité",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1080",
+    "prix_achat": 0,
+    "prix_gros": 0
+  },
+  {
+    "nom": "Coffre",
+    "categorie": "Quincaillerie",
+    "prix_detail": 0,
+    "stock": 0,
+    "id": "p1081",
+    "prix_achat": 0,
+    "prix_gros": 0
   }
 ]

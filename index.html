@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V16.7 Logique Argent</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V16.8 Logique Argent</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/dist/umd/supabase.min.js" defer></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#EFF4FF;color:#0F172A}.layout{display:flex;min-height:100vh}.side{width:230px;background:#0F2A5A;color:#fff;padding:18px;position:sticky;top:0;height:100vh}.side h1{margin:0;font-size:26px}.side small{opacity:.8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px}.side button.active,.side button:hover{background:#1D4ED8}.main{flex:1;padding:16px}.top{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.banner{background:#DCFCE7;border:1px solid #86EFAC;padding:12px;border-radius:10px;margin-bottom:14px;font-weight:bold}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:#EFF4FF;border-radius:10px;padding:14px}.kpi b{font-size:22px}input,select{padding:11px;border:1px solid #CBD5E1;border-radius:8px;width:100%;margin:6px 0}button.primary{background:#1D4ED8;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.green{background:#16A34A;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E2E8F0;text-align:left}.badge{padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#FEE2E2}.green{background:#DCFCE7}.locked{background:#FEF3C7;border:1px solid #FDE68A;padding:14px;border-radius:10px}.hidden{display:none}@media(max-width:800px){.layout{flex-direction:column}.side{width:100%;height:auto;position:relative}.side button{display:inline-block;width:auto}}
 /* ===== ANIMATIONS PGS V3 ===== */
@@ -209,7 +209,7 @@ input:focus,select:focus{border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,23
 </style><div id="toast"></div>
 <link rel="manifest" href="manifest.json">
 <style>
-/* ===== PGS V16.7 - Palette figée en variables (Étape 4) - couche unique, sans !important ===== */
+/* ===== PGS V16.8 - Palette figée en variables (Étape 4) - couche unique, sans !important ===== */
 :root{
   --pgs-navy:#1F2937; --pgs-blue:#2563EB; --pgs-blue-dark:#1D4ED8;
   --pgs-green:#16A34A; --pgs-bg:#F2F4F7; --pgs-card:#ffffff;
@@ -379,7 +379,7 @@ input:focus,select:focus{border-color:var(--pgs-blue);box-shadow:0 0 0 2px rgba(
 let PRODUCTS=[]; let SALES=[]; let CLIENTS=[{nom:'Moussiliou ADJIBADE - Fournisseur',tel:'0197407811',type:'Fournisseur',dette:0}]; let ROLE='PDG';
 document.getElementById('dateLabel').textContent=new Date().toLocaleDateString('fr-FR');
 function fmt(n){return n.toLocaleString('fr-FR')+' FCFA'}
-async function load(){ pgsLoad(); try{ if(!PRODUCTS.length){ const r=await fetch('products.json'); PRODUCTS=await r.json(); } }catch(e){} if(!PRODUCTS.length){ try{ const r2=await fetch('products.json'); PRODUCTS=await r2.json(); }catch(e){} } const cats=[...new Set(PRODUCTS.map(p=>p.categorie))]; const cf=document.getElementById('catFilter'); cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cf.appendChild(o)}); render(); }
+async function load(){ pgsLoad(); var _storedCount=PRODUCTS.length; try{ const r=await fetch('products.json?v=16.8'); var _fresh=await r.json(); if(Array.isArray(_fresh) && _fresh.length>=_storedCount){ PRODUCTS=_fresh; } }catch(e){} const cats=[...new Set(PRODUCTS.map(p=>p.categorie))]; const cf=document.getElementById('catFilter'); cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cf.appendChild(o)}); render(); }
 function applyRoleUI(){ try{
   var r=window.ROLE||'';
   // Boutons sensibles : on les désactive visuellement pour les rôles non autorisés
@@ -390,8 +390,14 @@ function applyRoleUI(){ try{
   });
 }catch(e){}
 }
-function show(id){ if((id==='fournisseurs'||id==='admin') && window.ROLE!=='PDG'){ toastMsg('Acces refuse : Fournisseurs / Admin reserves au PDG.'); return; } if(id==='corrections' && !['PDG','Gérant','Caissière'].includes(window.ROLE)){ toastMsg('Acces refuse.'); return; }
- const pages=document.querySelectorAll("[id^='page-']"); pages.forEach(p=>{p.classList.add("page")}); ['dash','vente','produits','clients','caisse','fournisseurs','admin','recap','factures','corrections','vitrine'].forEach(p=>{document.getElementById('page-'+p).classList.toggle('hidden',p!==id); document.getElementById('b-'+p).classList.toggle('active',p===id)}); if(id==='fournisseurs') renderFour(); if(id==='admin') renderAdmin(); if(id==='clients') renderClients(); if(id==='caisse') renderCash(); }
+function show(id){ if((id==='fournisseurs'||id==='admin') && window.ROLE!=='PDG'){ toastMsg('Acces refuse : Fournisseurs / Admin reserves au PDG.'); return; }
+ try{
+  document.querySelectorAll("[id^='page-']").forEach(function(p){ p.classList.toggle('hidden', p.id!=='page-'+id); });
+  document.querySelectorAll("[id^='b-']").forEach(function(b){ b.classList.toggle('active', b.id==='b-'+id); });
+  if(id==='fournisseurs') renderFour(); if(id==='admin') renderAdmin(); if(id==='clients') renderClients(); if(id==='caisse') renderCash();
+  if(typeof applyRoleUI==='function') applyRoleUI();
+ }catch(e){ console.error(e); toastMsg('Erreur affichage : '+e.message); }
+}
 function setRole(){ toastMsg('Changement de role bloque : deconnecte-toi et reconnecte-toi avec ton compte.'); return; }
 
 function openEdit(type, idx){ if(!requireRole(['PDG','Gérant'])) return;
@@ -409,7 +415,7 @@ function saveEdit(){ if(!requireRole(['PDG','Gérant'])) return;
   closeEdit(); render(); renderRecap(); renderFactures(); renderOps(); toastMsg('✅ Opération modifiée');
 }
 // hook renderRecap to also render ops
-/* wrapper V16.7 : renderRecap complet défini plus bas, pas de double appel */
+/* wrapper V16.8 : renderRecap complet défini plus bas, pas de double appel */
 
 function orderWhatsApp(nom){ const msg=encodeURIComponent('Bonjour PGS, je veux commander : '+nom+' - C\'est combien ? Merci.'); window.open('https://wa.me/229197407811?text='+msg,'_blank'); }
 function renderVitrine(){ const el=document.getElementById('vitrineList'); if(!el) return; const top=PRODUCTS.slice(0,12); el.innerHTML=top.map(p=>`<div style="padding:12px;border:1px solid #E2E8F0;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div style="text-align:left"><b>${esc(p.nom)}</b><br><small>${esc(p.categorie)} - Stock : ${p.stock}</small><br><b style="color:#006B3F">${fmt(p.prix_detail)}</b> ${p.prix_detail>0&&p.nom.includes('0,14 vert')?'<span style="background:#E8112D;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px">PROMO</span>':''}</div><button class="primary" onclick="orderWhatsAppSafe(this.dataset.nom)" data-nom="${esc(p.nom)}">💬 Commander</button></div>`).join(''); }
@@ -421,7 +427,7 @@ const USERS={'0197407811':{pass:'pgs123',role:'PDG',nom:'PDG PGS'},'0197000001':
 function requireRole(roles){ if(!roles.includes(window.ROLE)){ toastMsg('Acces refuse : role '+(window.ROLE||'-')+' insuffisant. Seul '+roles.join(' / ')+' peut faire ca.'); return false; } return true; }
 
 
-/* ===== V16.7 - Coeur restauré : ventes, produits, pertes, clients, charges, caisse ===== */
+/* ===== V16.8 - Coeur restauré : ventes, produits, pertes, clients, charges, caisse ===== */
 var CART=[]; var CHARGES=[]; var LOSSES=[]; var EDITING=null; var OPS_FILTER='tout';
 function pgsSave(){ try{ localStorage.setItem('pgs_products', JSON.stringify(PRODUCTS)); localStorage.setItem('pgs_sales', JSON.stringify(SALES)); localStorage.setItem('pgs_clients', JSON.stringify(CLIENTS)); localStorage.setItem('pgs_charges', JSON.stringify(CHARGES)); localStorage.setItem('pgs_losses', JSON.stringify(LOSSES)); localStorage.setItem('pgs_cart', JSON.stringify(CART)); }catch(e){} }
 function pgsLoad(){ try{ var p=localStorage.getItem('pgs_products'); if(p) PRODUCTS=JSON.parse(p); var s=localStorage.getItem('pgs_sales'); if(s) SALES=JSON.parse(s); var c=localStorage.getItem('pgs_clients'); if(c) CLIENTS=JSON.parse(c); var ch=localStorage.getItem('pgs_charges'); if(ch) CHARGES=JSON.parse(ch); var l=localStorage.getItem('pgs_losses'); if(l) LOSSES=JSON.parse(l); var ca=localStorage.getItem('pgs_cart'); if(ca) CART=JSON.parse(ca); }catch(e){} }
@@ -458,7 +464,7 @@ function renderFactures(){ var el=document.getElementById('facturesList'); if(!e
 function requestCorrection(){ var idx=document.getElementById('corrSale').value; var motif=(document.getElementById('corrMotif').value||'').trim(); if(idx===''||!motif){ toastMsg('Choisis une vente + motif'); return; } toastMsg('✅ Demande envoyée au Gérant / PDG : '+motif); var m=document.getElementById('corrMsg'); if(m) m.textContent='✅ Demande envoyée : '+motif; document.getElementById('corrMotif').value=''; }
 function renderFour(){ var el=document.getElementById('fourContent'); if(!el) return; if(window.ROLE!=='PDG'){ el.innerHTML='<p>Accès refusé : réservé au PDG.</p>'; return; } el.innerHTML='<div class="card"><h3>Fournisseur</h3><p><b>Moussiliou ADJIBADE</b> — 0197407811 — Ciment, Fer, Peinture</p><p>Seul le PDG peut voir cet espace.</p></div>'; }
 function renderAdmin(){ var el=document.getElementById('adminContent'); if(!el) return; if(window.ROLE!=='PDG'){ el.innerHTML='<p>Accès refusé : réservé au PDG.</p>'; return; } var users={}; try{ users=JSON.parse(localStorage.getItem('pgs_users')||'{}'); }catch(e){} el.innerHTML='<div class="card"><h3>Admin — Comptes</h3><p>Comptes démo : PDG 0197407811 / pgs123 — Gérant 0197000001 / gerant123 — Caissière 0197000002 / caisse123 — Livreur 0197000003 / livreur123</p><p>Comptes créés : '+Object.keys(users).length+'</p><p style="color:#6B7280">La création de comptes personnalisés arrive dans une prochaine étape. Pour l\'instant, utilise les comptes démo.</p></div>'; }
-/* Fin V16.7 */
+/* Fin V16.8 */
 
 function globalSearch(q){ try{
   var box=document.getElementById('searchResults'); if(!box) return;
