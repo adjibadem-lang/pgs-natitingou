@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V16.3 Logique Argent</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V16.5 Logique Argent</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/dist/umd/supabase.min.js" defer></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#EFF4FF;color:#0F172A}.layout{display:flex;min-height:100vh}.side{width:230px;background:#0F2A5A;color:#fff;padding:18px;position:sticky;top:0;height:100vh}.side h1{margin:0;font-size:26px}.side small{opacity:.8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px}.side button.active,.side button:hover{background:#1D4ED8}.main{flex:1;padding:16px}.top{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.banner{background:#DCFCE7;border:1px solid #86EFAC;padding:12px;border-radius:10px;margin-bottom:14px;font-weight:bold}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:#EFF4FF;border-radius:10px;padding:14px}.kpi b{font-size:22px}input,select{padding:11px;border:1px solid #CBD5E1;border-radius:8px;width:100%;margin:6px 0}button.primary{background:#1D4ED8;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.green{background:#16A34A;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E2E8F0;text-align:left}.badge{padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#FEE2E2}.green{background:#DCFCE7}.locked{background:#FEF3C7;border:1px solid #FDE68A;padding:14px;border-radius:10px}.hidden{display:none}@media(max-width:800px){.layout{flex-direction:column}.side{width:100%;height:auto;position:relative}.side button{display:inline-block;width:auto}}
 /* ===== ANIMATIONS PGS V3 ===== */
@@ -209,7 +209,7 @@ input:focus,select:focus{border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,23
 </style><div id="toast"></div>
 <link rel="manifest" href="manifest.json">
 <style>
-/* ===== PGS V16.4 - Palette figée en variables (Étape 4) - couche unique, sans !important ===== */
+/* ===== PGS V16.5 - Palette figée en variables (Étape 4) - couche unique, sans !important ===== */
 :root{
   --pgs-navy:#1F2937; --pgs-blue:#2563EB; --pgs-blue-dark:#1D4ED8;
   --pgs-green:#16A34A; --pgs-bg:#F2F4F7; --pgs-card:#ffffff;
@@ -273,7 +273,7 @@ input:focus,select:focus{border-color:var(--pgs-blue);box-shadow:0 0 0 2px rgba(
 </div>
 <div id="opsList"></div>
 </div>
-<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
+<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" data-require="PDG,Gérant" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
 
 </div>
 
@@ -313,7 +313,7 @@ input:focus,select:focus{border-color:var(--pgs-blue);box-shadow:0 0 0 2px rgba(
 
 <div id="page-vente" class="hidden"><div class="card"><h3>🛒 Nouvelle vente réelle</h3><input id="client" placeholder="Nom client - ex: Moussa, maçon - 0197..."><select id="prod"></select><input id="qty" type="number" value="1" min="1"><select id="type"><option>Détail</option><option>Gros</option></select><select id="pay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><button onclick="addToCart()">+ Ajouter au panier</button> <button class="green" onclick="addSale()">Valider le panier (1 facture)</button><div id="cartList" style="margin-top:8px">Panier vide.</div><p id="saleMsg" style="color:#15803D;font-weight:bold"></p><p><small>La vente déduit le stock, augmente le CA, et si Crédit, ajoute la dette au client.</small></p></div></div>
 
-<div id="page-produits" class="hidden"><div class="card"><h3>Produits & Stock - Prix modifiable en 1 clic</h3><input id="search" placeholder="Rechercher : fer, tôle, carreau..." oninput="render()"><select id="catFilter" onchange="render()"><option value="">Toutes catégories</option></select><table><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix détail</th><th>Stock</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="card"><h3>Ajouter un produit</h3><input id="newName" placeholder="Nom produit"><input id="newPrice" type="number" placeholder="Prix détail"><input id="newStock" type="number" placeholder="Stock initial"><button class="primary" onclick="addProduct()">Ajouter</button></div><div class="card"><h3>Inventaire / Perte</h3><p>Déclare une casse / perte / vol : choisis un produit, mets la quantité perdue, le stock baisse et c'est tracé.</p><select id="lossProd"></select><input id="lossQty" type="number" value="1"><select id="lossMotif"><option>Casse</option><option>Perte</option><option>Vol</option></select><button class="primary" onclick="addLoss()">Déclarer perte</button><p id="lossMsg"></p></div></div>
+<div id="page-produits" class="hidden"><div class="card"><h3>Produits & Stock - Prix modifiable en 1 clic</h3><input id="search" placeholder="Rechercher : fer, tôle, carreau..." oninput="render()"><select id="catFilter" onchange="render()"><option value="">Toutes catégories</option></select><table><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix détail</th><th>Stock</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="card"><h3>Ajouter un produit</h3><input id="newName" placeholder="Nom produit"><input id="newPrice" type="number" placeholder="Prix détail"><input id="newStock" type="number" placeholder="Stock initial"><button class="primary" data-require="PDG,Gérant" onclick="addProduct()">Ajouter</button></div><div class="card"><h3>Inventaire / Perte</h3><p>Déclare une casse / perte / vol : choisis un produit, mets la quantité perdue, le stock baisse et c'est tracé.</p><select id="lossProd"></select><input id="lossQty" type="number" value="1"><select id="lossMotif"><option>Casse</option><option>Perte</option><option>Vol</option></select><button class="primary" data-require="PDG,Gérant" onclick="addLoss()">Déclarer perte</button><p id="lossMsg"></p></div></div>
 
 <div id="page-clients" class="hidden"><div class="card"><h3>Clients & Crédits</h3><input id="newClientName" placeholder="Nom client"><input id="newClientPhone" placeholder="Téléphone"><select id="newClientType"><option>Particulier</option><option>Maçon</option><option>Entreprise</option><option>Chantier</option></select><button class="primary" onclick="addClient()">Ajouter client</button><div id="clientsList" style="margin-top:12px"></div></div></div>
 
@@ -343,7 +343,7 @@ input:focus,select:focus{border-color:var(--pgs-blue);box-shadow:0 0 0 2px rgba(
 </div>
 <div id="opsList"></div>
 </div>
-<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
+<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:92%;text-align:center"><h3 id="editTitle">Modifier l'opération</h3><input id="editLabel" placeholder="Libellé"><input id="editAmount" type="number" placeholder="Montant / Quantité"><input id="editQty" type="number" placeholder="Quantité (pour vente)"><select id="editPay"><option>Espèces</option><option>MTN</option><option>Moov</option><option>Celtiis</option><option>Virement</option><option>Crédit</option></select><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="primary" data-require="PDG,Gérant" onclick="saveEdit()">💾 Enregistrer</button><button onclick="closeEdit()">Annuler</button></div></div></div>
 
 </div>
 
@@ -372,10 +372,21 @@ let PRODUCTS=[]; let SALES=[]; let CLIENTS=[{nom:'Moussiliou ADJIBADE - Fourniss
 document.getElementById('dateLabel').textContent=new Date().toLocaleDateString('fr-FR');
 function fmt(n){return n.toLocaleString('fr-FR')+' FCFA'}
 async function load(){ try{ const r=await fetch('products.json'); PRODUCTS=await r.json(); }catch(e){} const cats=[...new Set(PRODUCTS.map(p=>p.categorie))]; const cf=document.getElementById('catFilter'); cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cf.appendChild(o)}); render(); }
-function show(id){ const pages=document.querySelectorAll("[id^='page-']"); pages.forEach(p=>{p.classList.add("page")}); ['dash','vente','produits','clients','caisse','fournisseurs','admin','recap','factures','corrections','vitrine'].forEach(p=>{document.getElementById('page-'+p).classList.toggle('hidden',p!==id); document.getElementById('b-'+p).classList.toggle('active',p===id)}); if(id==='fournisseurs') renderFour(); if(id==='admin') renderAdmin(); if(id==='clients') renderClients(); if(id==='caisse') renderCash(); }
+function applyRoleUI(){ try{
+  var r=window.ROLE||'';
+  // Boutons sensibles : on les désactive visuellement pour les rôles non autorisés
+  document.querySelectorAll('[data-require]').forEach(function(b){
+    var allowed=b.getAttribute('data-require').split(',');
+    var ok=allowed.includes(r);
+    b.disabled=!ok; b.style.opacity=ok?'1':'0.45'; b.title=ok?'':('Réservé à : '+allowed.join(' / '));
+  });
+}catch(e){}
+}
+function show(id){ if((id==='fournisseurs'||id==='admin') && window.ROLE!=='PDG'){ toastMsg('Acces refuse : Fournisseurs / Admin reserves au PDG.'); return; } if(id==='corrections' && !['PDG','Gérant','Caissière'].includes(window.ROLE)){ toastMsg('Acces refuse.'); return; }
+ const pages=document.querySelectorAll("[id^='page-']"); pages.forEach(p=>{p.classList.add("page")}); ['dash','vente','produits','clients','caisse','fournisseurs','admin','recap','factures','corrections','vitrine'].forEach(p=>{document.getElementById('page-'+p).classList.toggle('hidden',p!==id); document.getElementById('b-'+p).classList.toggle('active',p===id)}); if(id==='fournisseurs') renderFour(); if(id==='admin') renderAdmin(); if(id==='clients') renderClients(); if(id==='caisse') renderCash(); }
 function setRole(){ toastMsg('Changement de role bloque : deconnecte-toi et reconnecte-toi avec ton compte.'); return; }
 
-function openEdit(type, idx){
+function openEdit(type, idx){ if(!requireRole(['PDG','Gérant'])) return;
   EDITING={type, idx};
   const m=document.getElementById('editModal'); m.style.display='flex';
   if(type==='vente'){ const s=SALES[idx]; document.getElementById('editTitle').textContent='Modifier la vente PGS-'+(1000+idx); document.getElementById('editLabel').value=s.client; document.getElementById('editAmount').value=s.total; document.getElementById('editQty').value=s.qty; document.getElementById('editPay').value=s.pay; document.getElementById('editQty').style.display='block'; }
@@ -401,6 +412,11 @@ load = async function(){ await _origLoadV(); renderVitrine(); };
 const USERS={'0197407811':{pass:'pgs123',role:'PDG',nom:'PDG PGS'},'0197000001':{pass:'gerant123',role:'Gérant',nom:'Gérant'},'0197000002':{pass:'caisse123',role:'Caissière',nom:'Caissière'},'0197000003':{pass:'livreur123',role:'Livreur',nom:'Livreur'}};
 
 function requireRole(roles){ if(!roles.includes(window.ROLE)){ toastMsg('Acces refuse : role '+(window.ROLE||'-')+' insuffisant. Seul '+roles.join(' / ')+' peut faire ca.'); return false; } return true; }
+
+/* V16.5 - Sécurité suite : si une action sensible n'est pas définie, on la bloque proprement au lieu de planter */
+if(typeof addProduct==='undefined'){ var addProduct=function(){ if(!requireRole(['PDG','Gérant'])) return; toastMsg('Ajouter produit : fonction à restaurer dans une prochaine étape.'); }; }
+if(typeof addLoss==='undefined'){ var addLoss=function(){ if(!requireRole(['PDG','Gérant'])) return; toastMsg('Déclarer perte : fonction à restaurer dans une prochaine étape.'); }; }
+if(typeof addSale==='undefined'){ var addSale=function(){ toastMsg('Valider vente : fonction à restaurer dans une prochaine étape.'); }; }
 function doLogin(){ try{
   var phoneEl=document.getElementById('loginPhone'), passEl=document.getElementById('loginPass'), roleEl=document.getElementById('loginRole'), errEl=document.getElementById('loginError');
   var phone=phoneEl?phoneEl.value.trim():'', pass=passEl?passEl.value:'', roleSel='';
@@ -417,7 +433,7 @@ function doLogin(){ try{
   var roleLabel=document.getElementById('roleLabel'); if(roleLabel) roleLabel.textContent=u.nom+' ('+u.role+')';
   if(errEl) errEl.textContent='';
   toastMsg('Bienvenue '+u.nom);
-  if(typeof show==='function') show('dash'); else if(typeof render==='function') render();
+  if(typeof applyRoleUI==='function') applyRoleUI(); if(typeof show==='function') show('dash'); else if(typeof render==='function') render();
  }catch(e){ console.error(e); var errEl2=document.getElementById('loginError'); if(errEl2) errEl2.textContent='Erreur connexion : '+e.message; toastMsg('Erreur : '+e.message); }
 }
 function logout(){ document.getElementById('loginPage').style.display='flex'; document.getElementById('loginPass').value=''; }
