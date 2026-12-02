@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V16.5 Logique Argent</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><title>PGS Natitingou - V16.6 Logique Argent</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/dist/umd/supabase.min.js" defer></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#EFF4FF;color:#0F172A}.layout{display:flex;min-height:100vh}.side{width:230px;background:#0F2A5A;color:#fff;padding:18px;position:sticky;top:0;height:100vh}.side h1{margin:0;font-size:26px}.side small{opacity:.8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;padding:11px 10px;border-radius:8px;cursor:pointer;font-size:14px}.side button.active,.side button:hover{background:#1D4ED8}.main{flex:1;padding:16px}.top{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.banner{background:#DCFCE7;border:1px solid #86EFAC;padding:12px;border-radius:10px;margin-bottom:14px;font-weight:bold}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:#EFF4FF;border-radius:10px;padding:14px}.kpi b{font-size:22px}input,select{padding:11px;border:1px solid #CBD5E1;border-radius:8px;width:100%;margin:6px 0}button.primary{background:#1D4ED8;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.green{background:#16A34A;color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E2E8F0;text-align:left}.badge{padding:4px 8px;border-radius:20px;font-size:12px}.red{background:#FEE2E2}.green{background:#DCFCE7}.locked{background:#FEF3C7;border:1px solid #FDE68A;padding:14px;border-radius:10px}.hidden{display:none}@media(max-width:800px){.layout{flex-direction:column}.side{width:100%;height:auto;position:relative}.side button{display:inline-block;width:auto}}
 /* ===== ANIMATIONS PGS V3 ===== */
@@ -209,7 +209,7 @@ input:focus,select:focus{border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,23
 </style><div id="toast"></div>
 <link rel="manifest" href="manifest.json">
 <style>
-/* ===== PGS V16.5 - Palette figée en variables (Étape 4) - couche unique, sans !important ===== */
+/* ===== PGS V16.6 - Palette figée en variables (Étape 4) - couche unique, sans !important ===== */
 :root{
   --pgs-navy:#1F2937; --pgs-blue:#2563EB; --pgs-blue-dark:#1D4ED8;
   --pgs-green:#16A34A; --pgs-bg:#F2F4F7; --pgs-card:#ffffff;
@@ -298,7 +298,15 @@ input:focus,select:focus{border-color:var(--pgs-blue);box-shadow:0 0 0 2px rgba(
 <div class="card"><h3>🚚 Livraison</h3><p><b>Commande avant 16h, livré le jour même à Natitingou.</b><br>À partir de 100 000 FCFA, livraison gratuite à Natitingou.<br><a href="https://wa.me/229197407811?text=Bonjour%20PGS%2C%20je%20veux%20une%20livraison" target="_blank" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;display:inline-block;margin-top:10px;font-weight:bold">💬 Demander une livraison sur WhatsApp</a></p></div>
 </div>
 <script>let w=0;let iv=setInterval(()=>{w+=25;document.getElementById('loadBar').style.width=w+'%';if(w>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('loader').style.opacity='0';setTimeout(()=>document.getElementById('loader').remove(),500)},300)}},180);</script>
-<div class="layout"><div class="side"><h1>PGS</h1><small>Natitingou - Quincaillerie</small><p style="margin-top:18px;opacity:.9">Connecté : <b id="roleLabel">PDG</b></p><label>Rôle</label><select id="role" disabled readonly style="color:#000"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><button onclick="setRole()" class="primary" style="margin-top:8px;width:100%;text-align:center">Changer de rôle</button><button onclick="logout()" style="margin-top:8px;width:100%;text-align:center;background:#DC2626;color:#fff;border:0;padding:11px;border-radius:8px;cursor:pointer">🚪 Déconnexion</button><hr style="opacity:.3"><button onclick="show('dash')" id="b-dash" class="active">📊 Dashboard</button><button onclick="show('vitrine')" id="b-vitrine" style="background:#FCD116;color:#006B3F;font-weight:bold">🌟 Vitrine Publique - Clients</button><button onclick="show('vente')" id="b-vente">🛒 Nouvelle Vente</button><button onclick="show('produits')" id="b-produits">📦 Produits & Stock</button><button onclick="show('clients')" id="b-clients">👥 Clients & Crédits</button><button onclick="show('caisse')" id="b-caisse">💰 Caisse du soir</button><button onclick="show('fournisseurs')" id="b-fournisseurs">🚚 Fournisseurs 🔒 PDG</button><button onclick="show('admin')" id="b-admin">⚙️ Administration 🔒 PDG</button><button onclick="show('recap')" id="b-recap">📋 Récapitulatif Situation & Charges</button><button onclick="show('factures')" id="b-factures">🧾 Factures</button><button onclick="show('corrections')" id="b-corrections">✏️ Corrections à valider</button></div>
+<div class="layout">
+<div id="pgs-searchbar" style="display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;margin:0 16px 12px;box-shadow:0 2px 8px rgba(0,0,0,.05);position:relative;z-index:50">
+  <span>🔍</span>
+  <input id="globalSearch" placeholder="Rechercher un produit... ex: Tôle, Fer de 12, Carreau" style="margin:0;flex:1" oninput="globalSearch(this.value)">
+  <button type="button" onclick="toggleNotif()" style="position:relative;background:#F2F4F7;border:1px solid #E5E7EB;border-radius:8px;padding:8px 12px;cursor:pointer">🔔 <span id="notifCount" style="background:#DC2626;color:#fff;border-radius:20px;padding:1px 7px;font-size:12px;display:none">0</span></button>
+  <div id="notifPanel" style="display:none;position:absolute;right:10px;top:52px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;width:320px;max-width:90vw;box-shadow:0 8px 28px rgba(0,0,0,.15);padding:12px;z-index:60"><b>🔔 Notifications</b><div id="notifList" style="margin-top:8px;font-size:13px"></div><button type="button" onclick="toggleNotif()" style="margin-top:10px">Fermer</button></div>
+</div>
+<div id="searchResults" style="display:none;background:#fff;border:1px solid #E5E7EB;border-radius:12px;margin:0 16px 12px;padding:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)"></div>
+<div class="side"><h1>PGS</h1><small>Natitingou - Quincaillerie</small><p style="margin-top:18px;opacity:.9">Connecté : <b id="roleLabel">PDG</b></p><label>Rôle</label><select id="role" disabled readonly style="color:#000"><option>PDG</option><option>Gérant</option><option>Caissière</option><option>Livreur</option></select><button onclick="setRole()" class="primary" style="margin-top:8px;width:100%;text-align:center">Changer de rôle</button><button onclick="logout()" style="margin-top:8px;width:100%;text-align:center;background:#DC2626;color:#fff;border:0;padding:11px;border-radius:8px;cursor:pointer">🚪 Déconnexion</button><hr style="opacity:.3"><button onclick="show('dash')" id="b-dash" class="active">📊 Dashboard</button><button onclick="show('vitrine')" id="b-vitrine" style="background:#FCD116;color:#006B3F;font-weight:bold">🌟 Vitrine Publique - Clients</button><button onclick="show('vente')" id="b-vente">🛒 Nouvelle Vente</button><button onclick="show('produits')" id="b-produits">📦 Produits & Stock</button><button onclick="show('clients')" id="b-clients">👥 Clients & Crédits</button><button onclick="show('caisse')" id="b-caisse">💰 Caisse du soir</button><button onclick="show('fournisseurs')" id="b-fournisseurs">🚚 Fournisseurs 🔒 PDG</button><button onclick="show('admin')" id="b-admin">⚙️ Administration 🔒 PDG</button><button onclick="show('recap')" id="b-recap">📋 Récapitulatif Situation & Charges</button><button onclick="show('factures')" id="b-factures">🧾 Factures</button><button onclick="show('corrections')" id="b-corrections">✏️ Corrections à valider</button></div>
 <div class="main"><div class="top"><b>PGS &nbsp;•&nbsp; Natitingou</b><div style="font-size:15px;color:#475569">Quincaillerie • Gestion Professionnelle • </div><div style="font-size:13px;color:#94A3B8">✦ Excellence • Confiance • Qualité • Élégance ✦</div><span id="dateLabel"></span></div>
 
 <div id="page-dash">
@@ -413,10 +421,27 @@ const USERS={'0197407811':{pass:'pgs123',role:'PDG',nom:'PDG PGS'},'0197000001':
 
 function requireRole(roles){ if(!roles.includes(window.ROLE)){ toastMsg('Acces refuse : role '+(window.ROLE||'-')+' insuffisant. Seul '+roles.join(' / ')+' peut faire ca.'); return false; } return true; }
 
-/* V16.5 - Sécurité suite : si une action sensible n'est pas définie, on la bloque proprement au lieu de planter */
+/* V16.6 - Sécurité suite : si une action sensible n'est pas définie, on la bloque proprement au lieu de planter */
 if(typeof addProduct==='undefined'){ var addProduct=function(){ if(!requireRole(['PDG','Gérant'])) return; toastMsg('Ajouter produit : fonction à restaurer dans une prochaine étape.'); }; }
 if(typeof addLoss==='undefined'){ var addLoss=function(){ if(!requireRole(['PDG','Gérant'])) return; toastMsg('Déclarer perte : fonction à restaurer dans une prochaine étape.'); }; }
 if(typeof addSale==='undefined'){ var addSale=function(){ toastMsg('Valider vente : fonction à restaurer dans une prochaine étape.'); }; }
+
+function globalSearch(q){ try{
+  var box=document.getElementById('searchResults'); if(!box) return;
+  q=(q||'').trim().toLowerCase(); if(q.length<2){ box.style.display='none'; box.innerHTML=''; return; }
+  var list=(window.PRODUCTS||[]).filter(function(p){ return (p.nom||'').toLowerCase().includes(q) || (p.categorie||'').toLowerCase().includes(q); }).slice(0,20);
+  if(!list.length){ box.style.display='block'; box.innerHTML='<i>Aucun produit trouvé pour « '+q+' »</i>'; return; }
+  box.style.display='block';
+  box.innerHTML='<b>'+list.length+' résultat(s)</b><br>'+list.map(function(p){ return '<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #E5E7EB"><span><b>'+p.nom+'</b> <small>'+(p.categorie||'')+'</small></span><span>Stock: <b>'+p.stock+'</b> — '+p.prix_detail+' FCFA <button type="button" onclick="goToProduct(\''+p.nom.replace(/'/g,'')+'\')">Voir</button></span></div>'; }).join('');
+}catch(e){} }
+function goToProduct(nom){ try{ document.getElementById('searchResults').style.display='none'; document.getElementById('globalSearch').value=nom; if(typeof show==='function') show('produits'); toastMsg('Produit : '+nom); }catch(e){} }
+function renderNotifications(){ try{
+  var low=(window.PRODUCTS||[]).filter(function(p){ return (p.stock||0)<=5; });
+  var c=document.getElementById('notifCount'); if(c){ c.textContent=low.length; c.style.display=low.length?'inline':'none'; }
+  var l=document.getElementById('notifList'); if(l){ if(!low.length){ l.innerHTML='✅ Aucune alerte. Aucun produit en stock bas.'; } else { l.innerHTML=low.map(function(p){ return '<div style="padding:6px 0;border-bottom:1px solid #E5E7EB">⚠️ <b>'+p.nom+'</b> — Stock : <b>'+p.stock+'</b> '+(p.stock===0?' (RUPTURE)':' (STOCK BAS)')+'</div>'; }).join(''); } }
+  return low;
+}catch(e){ return []; } }
+function toggleNotif(){ try{ var p=document.getElementById('notifPanel'); if(!p) return; var open=p.style.display==='block'; if(!open){ renderNotifications(); } p.style.display=open?'none':'block'; }catch(e){} }
 function doLogin(){ try{
   var phoneEl=document.getElementById('loginPhone'), passEl=document.getElementById('loginPass'), roleEl=document.getElementById('loginRole'), errEl=document.getElementById('loginError');
   var phone=phoneEl?phoneEl.value.trim():'', pass=passEl?passEl.value:'', roleSel='';
@@ -438,5 +463,5 @@ function doLogin(){ try{
 }
 function logout(){ document.getElementById('loginPage').style.display='flex'; document.getElementById('loginPass').value=''; }
 // Add logout button in sidebar after role changer
-try{ load(); }catch(e){ var el=document.getElementById('loginError'); if(el) el.textContent='Erreur chargement: '+e.message; }
+try{ load(); setTimeout(function(){ try{ renderNotifications(); }catch(e){} },1200); }catch(e){ var el=document.getElementById('loginError'); if(el) el.textContent='Erreur chargement: '+e.message; }
 </script></body></html>
