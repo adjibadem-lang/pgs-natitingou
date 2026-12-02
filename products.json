@@ -3,366 +3,549 @@
     "nom": "Contreplaqué",
     "categorie": "Bois et Panneaux",
     "prix_detail": 5400,
-    "stock": 77
+    "stock": 77,
+    "id": "p1",
+    "prix_achat": 4428,
+    "prix_gros": 4968
   },
   {
     "nom": "Carreau 20x30",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 3000,
-    "stock": 0
+    "stock": 0,
+    "id": "p2",
+    "prix_achat": 2460,
+    "prix_gros": 2760
   },
   {
     "nom": "Carreau 30x30 Tanzanie",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 2500,
-    "stock": 3
+    "stock": 3,
+    "id": "p3",
+    "prix_achat": 2050,
+    "prix_gros": 2300
   },
   {
     "nom": "Carreau 30x30 FC",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 2500,
-    "stock": 0
+    "stock": 0,
+    "id": "p4",
+    "prix_achat": 2050,
+    "prix_gros": 2300
   },
   {
     "nom": "Carreau 30x30 Schara",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 2500,
-    "stock": 0
+    "stock": 0,
+    "id": "p5",
+    "prix_achat": 2050,
+    "prix_gros": 2300
   },
   {
     "nom": "Carreau 30x30 CSA",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 2500,
-    "stock": 0
+    "stock": 0,
+    "id": "p6",
+    "prix_achat": 2050,
+    "prix_gros": 2300
   },
   {
     "nom": "Carreau 40x40 NW",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 4000,
-    "stock": 274
+    "stock": 274,
+    "id": "p7",
+    "prix_achat": 3280,
+    "prix_gros": 3680
   },
   {
     "nom": "Carreau 40x40 EW",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 4000,
-    "stock": 0
+    "stock": 0,
+    "id": "p8",
+    "prix_achat": 3280,
+    "prix_gros": 3680
   },
   {
     "nom": "Carreau 40x40 LC",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 4000,
-    "stock": 0
+    "stock": 0,
+    "id": "p9",
+    "prix_achat": 3280,
+    "prix_gros": 3680
   },
   {
     "nom": "Carreau 60x60 LG",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 5500,
-    "stock": 198
+    "stock": 198,
+    "id": "p10",
+    "prix_achat": 4510,
+    "prix_gros": 5060
   },
   {
     "nom": "Carreau 60x60 PT",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 5500,
-    "stock": 0
+    "stock": 0,
+    "id": "p11",
+    "prix_achat": 4510,
+    "prix_gros": 5060
   },
   {
     "nom": "Carreau 60x60 SB",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 5500,
-    "stock": 0
+    "stock": 0,
+    "id": "p12",
+    "prix_achat": 4510,
+    "prix_gros": 5060
   },
   {
     "nom": "Carreau 60x60 OA",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 5500,
-    "stock": 0
+    "stock": 0,
+    "id": "p13",
+    "prix_achat": 4510,
+    "prix_gros": 5060
   },
   {
     "nom": "Carreau 50x50 CSA",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 5300,
-    "stock": 144
+    "stock": 144,
+    "id": "p14",
+    "prix_achat": 4346,
+    "prix_gros": 4876
   },
   {
     "nom": "Carreau cassée",
     "categorie": "Carreaux et Revêtements",
     "prix_detail": 3500,
-    "stock": 0
+    "stock": 0,
+    "id": "p15",
+    "prix_achat": 2870,
+    "prix_gros": 3220
   },
   {
     "nom": "Pointe de 4",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 67
+    "stock": 67,
+    "id": "p16",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe de 5",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 120
+    "stock": 120,
+    "id": "p17",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe de 6",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 121
+    "stock": 121,
+    "id": "p18",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe de 7",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 171
+    "stock": 171,
+    "id": "p19",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe de 8",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 53
+    "stock": 53,
+    "id": "p20",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe de 10",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 38
+    "stock": 38,
+    "id": "p21",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe de 12",
     "categorie": "Pointes et Clous",
     "prix_detail": 750,
-    "stock": 143
+    "stock": 143,
+    "id": "p22",
+    "prix_achat": 615,
+    "prix_gros": 690
   },
   {
     "nom": "Pointe galvanisée",
     "categorie": "Pointes et Clous",
     "prix_detail": 2500,
-    "stock": 159
+    "stock": 159,
+    "id": "p23",
+    "prix_achat": 2050,
+    "prix_gros": 2300
   },
   {
     "nom": "Fer de 6",
     "categorie": "Fers et Métaux",
     "prix_detail": 1525,
-    "stock": 3047
+    "stock": 3047,
+    "id": "p24",
+    "prix_achat": 1250,
+    "prix_gros": 1403
   },
   {
     "nom": "Fer de 8",
     "categorie": "Fers et Métaux",
     "prix_detail": 2425,
-    "stock": 1215
+    "stock": 1215,
+    "id": "p25",
+    "prix_achat": 1988,
+    "prix_gros": 2231
   },
   {
     "nom": "Fer de 10",
     "categorie": "Fers et Métaux",
     "prix_detail": 3750,
-    "stock": 3703
+    "stock": 3703,
+    "id": "p26",
+    "prix_achat": 3075,
+    "prix_gros": 3450
   },
   {
     "nom": "Fer de 12",
     "categorie": "Fers et Métaux",
     "prix_detail": 5450,
-    "stock": 451
+    "stock": 451,
+    "id": "p27",
+    "prix_achat": 4469,
+    "prix_gros": 5014
   },
   {
     "nom": "Fer de 14",
     "categorie": "Fers et Métaux",
     "prix_detail": 10100,
-    "stock": 219
+    "stock": 219,
+    "id": "p28",
+    "prix_achat": 8282,
+    "prix_gros": 9292
   },
   {
     "nom": "Fer de 16",
     "categorie": "Fers et Métaux",
     "prix_detail": 12000,
-    "stock": 78
+    "stock": 78,
+    "id": "p29",
+    "prix_achat": 9840,
+    "prix_gros": 11040
   },
   {
     "nom": "Fer de 20",
     "categorie": "Fers et Métaux",
     "prix_detail": 15000,
-    "stock": 9
+    "stock": 9,
+    "id": "p30",
+    "prix_achat": 12300,
+    "prix_gros": 13800
   },
   {
     "nom": "Tôle de 0,15 bleu",
     "categorie": "Fers et Métaux",
     "prix_detail": 2200,
-    "stock": 171
+    "stock": 171,
+    "id": "p31",
+    "prix_achat": 1804,
+    "prix_gros": 2024
   },
   {
     "nom": "Tôle de 0,15 vert",
     "categorie": "Fers et Métaux",
     "prix_detail": 2200,
-    "stock": 54
+    "stock": 54,
+    "id": "p32",
+    "prix_achat": 1804,
+    "prix_gros": 2024
   },
   {
     "nom": "Tôle de 0,17 lisse",
     "categorie": "Fers et Métaux",
     "prix_detail": 2800,
-    "stock": 2
+    "stock": 2,
+    "id": "p33",
+    "prix_achat": 2296,
+    "prix_gros": 2576
   },
   {
     "nom": "Tôle de 0,17 granulé",
     "categorie": "Fers et Métaux",
     "prix_detail": 2800,
-    "stock": 33
+    "stock": 33,
+    "id": "p34",
+    "prix_achat": 2296,
+    "prix_gros": 2576
   },
   {
     "nom": "Tôle de 0,25 granulé",
     "categorie": "Fers et Métaux",
     "prix_detail": 2900,
-    "stock": 0
+    "stock": 0,
+    "id": "p35",
+    "prix_achat": 2378,
+    "prix_gros": 2668
   },
   {
     "nom": "Tôle Blanc de 10 Épais",
     "categorie": "Fers et Métaux",
     "prix_detail": 13000,
-    "stock": 10
+    "stock": 10,
+    "id": "p36",
+    "prix_achat": 10660,
+    "prix_gros": 11960
   },
   {
     "nom": "Tôle de 12 PEP",
     "categorie": "Fers et Métaux",
     "prix_detail": 19000,
-    "stock": 42
+    "stock": 42,
+    "id": "p37",
+    "prix_achat": 15580,
+    "prix_gros": 17480
   },
   {
     "nom": "Tôle de 15 PEP",
     "categorie": "Fers et Métaux",
     "prix_detail": 24000,
-    "stock": 56
+    "stock": 56,
+    "id": "p38",
+    "prix_achat": 19680,
+    "prix_gros": 22080
   },
   {
     "nom": "Tôle de 0,14 bleu",
     "categorie": "Fers et Métaux",
     "prix_detail": 1950,
-    "stock": 1
+    "stock": 1,
+    "id": "p39",
+    "prix_achat": 1599,
+    "prix_gros": 1794
   },
   {
     "nom": "Tôle de 0,14 vert",
     "categorie": "Fers et Métaux",
     "prix_detail": 1950,
-    "stock": 455
+    "stock": 455,
+    "id": "p40",
+    "prix_achat": 1599,
+    "prix_gros": 1794
   },
   {
     "nom": "Tôle 0,20",
     "categorie": "Fers et Métaux",
     "prix_detail": 0,
-    "stock": 996
+    "stock": 996,
+    "id": "p41",
+    "prix_achat": 0,
+    "prix_gros": 0
   },
   {
     "nom": "Douille",
     "categorie": "Électricité",
     "prix_detail": 700,
-    "stock": 13
+    "stock": 13,
+    "id": "p42",
+    "prix_achat": 574,
+    "prix_gros": 644
   },
   {
     "nom": "Disjoncteur",
     "categorie": "Électricité",
     "prix_detail": 15000,
-    "stock": 6
+    "stock": 6,
+    "id": "p43",
+    "prix_achat": 12300,
+    "prix_gros": 13800
   },
   {
     "nom": "Interrupteur simple",
     "categorie": "Électricité",
     "prix_detail": 1500,
-    "stock": 9
+    "stock": 9,
+    "id": "p44",
+    "prix_achat": 1230,
+    "prix_gros": 1380
   },
   {
     "nom": "Prise",
     "categorie": "Électricité",
     "prix_detail": 1500,
-    "stock": 14
+    "stock": 14,
+    "id": "p45",
+    "prix_achat": 1230,
+    "prix_gros": 1380
   },
   {
     "nom": "Fil Sénégal 1,5",
     "categorie": "Électricité",
     "prix_detail": 12500,
-    "stock": 10
+    "stock": 10,
+    "id": "p46",
+    "prix_achat": 10250,
+    "prix_gros": 11500
   },
   {
     "nom": "Fil Sénégal 2,5",
     "categorie": "Électricité",
     "prix_detail": 20000,
-    "stock": 9
+    "stock": 9,
+    "id": "p47",
+    "prix_achat": 16400,
+    "prix_gros": 18400
   },
   {
     "nom": "Fil Sénégal 4",
     "categorie": "Électricité",
     "prix_detail": 34000,
-    "stock": 4
+    "stock": 4,
+    "id": "p48",
+    "prix_achat": 27880,
+    "prix_gros": 31280
   },
   {
     "nom": "WC Parma blanc",
     "categorie": "Plomberie / Sanitaire",
     "prix_detail": 40000,
-    "stock": 5
+    "stock": 5,
+    "id": "p49",
+    "prix_achat": 32800,
+    "prix_gros": 36800
   },
   {
     "nom": "WC VC GA",
     "categorie": "Plomberie / Sanitaire",
     "prix_detail": 28000,
-    "stock": 3
+    "stock": 3,
+    "id": "p50",
+    "prix_achat": 22960,
+    "prix_gros": 25760
   },
   {
     "nom": "Brouette",
     "categorie": "Plomberie / Sanitaire",
     "prix_detail": 20000,
-    "stock": 50
+    "stock": 50,
+    "id": "p51",
+    "prix_achat": 16400,
+    "prix_gros": 18400
   },
   {
     "nom": "Ciment blanc 50kg",
     "categorie": "Peinture et Produits de Finition",
     "prix_detail": 15000,
-    "stock": 6
+    "stock": 6,
+    "id": "p52",
+    "prix_achat": 12300,
+    "prix_gros": 13800
   },
   {
     "nom": "Ciment blanc 5kg",
     "categorie": "Peinture et Produits de Finition",
     "prix_detail": 2000,
-    "stock": 2
+    "stock": 2,
+    "id": "p53",
+    "prix_achat": 1640,
+    "prix_gros": 1840
   },
   {
     "nom": "Peinture à huile 30 kg",
     "categorie": "Peinture et Produits de Finition",
     "prix_detail": 50000,
-    "stock": 2
+    "stock": 2,
+    "id": "p54",
+    "prix_achat": 41000,
+    "prix_gros": 46000
   },
   {
     "nom": "Pot de Leyland 30 kg",
     "categorie": "Peinture et Produits de Finition",
     "prix_detail": 21000,
-    "stock": 0
+    "stock": 0,
+    "id": "p55",
+    "prix_achat": 17220,
+    "prix_gros": 19320
   },
   {
     "nom": "Pot de Leyland 15 kg",
     "categorie": "Peinture et Produits de Finition",
     "prix_detail": 11000,
-    "stock": 10
+    "stock": 10,
+    "id": "p56",
+    "prix_achat": 9020,
+    "prix_gros": 10120
   },
   {
     "nom": "Baguette de soudure",
     "categorie": "Métallerie / Soudure",
     "prix_detail": 2500,
-    "stock": 10
+    "stock": 10,
+    "id": "p57",
+    "prix_achat": 2050,
+    "prix_gros": 2300
   },
   {
     "nom": "Tuyau galvanisé de 15/21",
     "categorie": "Métallerie / Soudure",
     "prix_detail": 7500,
-    "stock": 20
+    "stock": 20,
+    "id": "p58",
+    "prix_achat": 6150,
+    "prix_gros": 6900
   },
   {
     "nom": "Tuyau galvanisé de 20/27",
     "categorie": "Métallerie / Soudure",
     "prix_detail": 10300,
-    "stock": 20
+    "stock": 20,
+    "id": "p59",
+    "prix_achat": 8446,
+    "prix_gros": 9476
   },
   {
     "nom": "Tuyau galvanisé de 33/42",
     "categorie": "Métallerie / Soudure",
     "prix_detail": 14500,
-    "stock": 20
+    "stock": 20,
+    "id": "p60",
+    "prix_achat": 11890,
+    "prix_gros": 13340
   },
   {
     "nom": "Tuyau galvanisé de 40/49",
     "categorie": "Métallerie / Soudure",
     "prix_detail": 19500,
-    "stock": 20
+    "stock": 20,
+    "id": "p61",
+    "prix_achat": 15990,
+    "prix_gros": 17940
   }
 ]
