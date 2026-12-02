@@ -66,6 +66,7 @@ dialog{border:0;border-radius:12px;padding:20px;width:92%;max-width:380px}dialog
 // ▼▼ À REMPLIR : Supabase > Project Settings > API
 const CFG={url:'COLLER_ICI_PROJECT_URL',key:'COLLER_ICI_ANON_PUBLIC_KEY'};
 // ▲▲
+if(!/^https:\/\//.test(CFG.url)){document.getElementById('err').textContent='Configuration manquante : collez votre URL et votre clé Supabase dans index.html (bloc CFG).';throw new Error('CFG non renseigné')}
 const sb=supabase.createClient(CFG.url,CFG.key);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -84,7 +85,7 @@ function ask(t,ph){return new Promise(r=>{const d=$('#ask');$('#askT').textConte
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';
   const email=$('#ph').value.replace(/\D/g,'')+'@pgs.app';
   const {data,error}=await sb.auth.signInWithPassword({email,password:$('#pw').value});
-  if(error)return $('#err').textContent='Téléphone ou mot de passe incorrect.';
+  if(error){const m=error.message||'';return $('#err').textContent=/not confirmed/i.test(m)?'Email non confirmé : désactivez « Confirm email » dans Supabase (Authentication > Providers > Email).':/invalid login/i.test(m)?'Compte introuvable ou mot de passe faux. Vérifiez que '+email+' existe dans Authentication > Users.':'Erreur : '+m}
   enter(data.user)});
 async function enter(u){
   const {data}=await sb.from('profiles').select('nom,role,actif').eq('id',u.id).single();
